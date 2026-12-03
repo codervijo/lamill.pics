@@ -128,7 +128,7 @@ future Claude sessions don't re-propose them.>
 - **2026-11-07 — English language pages aren't indexed on their own.**
   `/<category>/english/` repeats the category's copy, so its canonical is the
   category and it is left out of the sitemap. Malayalam / Hindi / Arabic pages
-  keep their own canonical. Revisit when v1.J gives language pages own copy.
+  keep their own canonical. Revisit when v1.K gives language pages own copy.
 - **Known, unfixed (pre-existing):** generated "choices" on the home and
   category generators show the source picture's baked WebP (original text),
   not the prompt text. `mockGenerate` keeps `file`; fixing it changes the visuals.

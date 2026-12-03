@@ -63,7 +63,7 @@ export const languagePath = (slug: string, l: Language) => `/${slug}/${LANGUAGES
 // English is the default, not a search modifier: an English language page
 // repeats its category's copy, so it canonicalises to the category and stays
 // out of the sitemap (operator decision 2026-11-07; own copy per language page
-// is v1.J). Other languages ("… malayalam") are real queries and keep their own.
+// is v1.K). Other languages ("… malayalam") are real queries and keep their own.
 export const ownCanonical = (l: Language) => l !== 'en';
 export const nonCanonicalLanguagePaths = () => new Set(catalogCategories.flatMap(c =>
  languagePages(c.slug).filter(l => !ownCanonical(l)).map(l => languagePath(c.slug, l))));
