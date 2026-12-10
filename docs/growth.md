@@ -75,23 +75,23 @@ https://search.google.com/search-console directly.
 - **Learning:** Worked. Stable URLs + per-picture pages put images into Google Images within 4 weeks, and single pictures (not just category pages) pull image impressions. Position ~45 means page 4–5 of image results: impressions are real but clicks need better rank. More pictures on the queries already drawing image impressions (couple / family group DP) is the obvious next bet. `/birthday-wishes/` is the one cluster Google hasn't crawled — worth a home-page link check.
 
 ## 2026-10-11 — Page-specific copy and FAQ get the thin gallery pages crawled, indexed and shown
-- **Status:** active
+- **Status:** shipped
 - **Hypothesis:** The 24 indexable pages were thin and templated (68–147 words, captions as H1s, one shared generator heading, the tagline reused as meta description, no FAQ), which is a likely reason 4 of the 10 inspected URLs sat at "discovered, not indexed". Giving every category a query-led H1, a direct answer, its own sections and FAQ (with `FAQPage` / `CollectionPage` / `BreadcrumbList` schema), and every picture page its own heading, description and paragraph, gets the remaining pages indexed and starts impressions on the category queries. It fails if the indexed ratio and impressions are unchanged at review.
 - **KPI:** GSC indexed ratio of the top-10 inspected URLs; 28d impressions and clicks; impressions on `good morning images`, `dp for whatsapp`, `friends group dp`, `couple dp`, `islamic dp`, `birthday wishes with name`
 - **Baseline:** 6/10 inspected URLs indexed; 3 impressions, 0 clicks (GSC 28d, `portfolio project seo`, 2026-10-11)
 - **Action:** v1.G (PRD). Category pages 94–147 → 384–665 words; picture pages 68–74 → 147–166. Target queries came from operator-authored sources (`lamill.toml`, this log, `AI_AGENTS.md`), with no fresh volume/KD pull; three categories have no query on record. Same day: `www.lamill.pics` 522 → 301 to the apex.
-- **Result:** TBD — review 2026-11-08
-- **Learning:** TBD
+- **Result:** (reviewed 2026-12-10, late; GSC 28d 2026-10-12 → 11-08, pulled 2026-12-10) Indexed ratio 6/10 → 8/10 inspected URLs (portfolio snapshot 2026-11-06; still 8/10 on 2026-12-10). Web 1,451 impressions, 5 clicks, avg pos 6.1; image 6,796 impressions, 8 clicks, pos 47.5. The "3 impressions" baseline was understated by GSC's reporting lag: the same API now shows 529 web impressions for 09-23 → 10-20. Target queries (impressions of queries containing the phrase, web / image): `good morning images` 293 / 696, `dp for whatsapp` 9 / 664, `couple dp` 2 / 522, `islamic dp` 0 / 133, `friends group dp` 0 / 4, `birthday wishes with name` 0 / 0. `/birthday-wishes/` is still `discovered_not_indexed` on 2026-12-10. Now (28d to 12-09): web 2,804 / 23 clicks, image 6,455 / 4.
+- **Learning:** Mostly worked, but not isolated: v1.B–v1.E's stable image URLs were indexing in the same window, so the copy's own share of the jump is unknown. Web impressions came from long-tail variants at position ~6 (e.g. `christian good morning images`), not from the head terms the H1s named; head terms show up only in image search at page 4–5. Copy did not get `/birthday-wishes/` crawled in 2 months, which matches the fleet lesson that crawl priority, not page quality, holds back "discovered" URLs. Unique copy per page stays the standard (the tests now enforce it).
 
 
 ## 2026-10-21 — More pictures per page (v1.H pilot) lifts impressions and indexes /dp/attitude/
-- **Status:** active
+- **Status:** shipped
 - **Hypothesis:** Impressions are capped by how few pictures and indexable URLs the site has (24 URLs, 14 pictures). Adding original pictures, and art to the one art-less category, adds image-search surface and gets `/dp/attitude/` indexed. If this pilot moves impressions, scale v1.H toward 30–60 pictures per category. It fails if the 5 new picture pages and `/dp/attitude/` are not indexed, or impressions do not grow faster than the pre-pilot trend, by review.
 - **KPI:** GSC 28d impressions (total and search type = Image); indexing of `/dp/attitude/` and the 5 new picture pages; impressions on `attitude dp`
 - **Baseline:** 312 impressions, 0 clicks, avg position 6.3 (GSC 28d, `portfolio project seo`, 2026-10-20); 6/10 inspected URLs indexed; `/dp/attitude/` was `noindex`
 - **Action:** v1.H pilot (`2cfdd51`, live 2026-10-21): 5 new pictures (lion attitude DP, friends at sunset, strawberry cake, Malayalam nilavilakku, mosque at dusk), `/dp/attitude/` indexable with full copy + FAQ. 19 pictures, 30 sitemap-listed pages.
-- **Result:** TBD — review 2026-11-18
-- **Learning:** TBD
+- **Result:** (reviewed 2026-12-10, late; GSC 28d 2026-10-22 → 11-18 vs the pre-pilot 28d 09-23 → 10-20, both pulled 2026-12-10) Web 529 → 1,587 impressions (clicks 0 → 9, pos 6.1 → 6.4); image 1,661 → 7,029 (clicks 0 → 8, pos 45.7 → 48.0). All 5 new picture pages `Submitted and indexed` (crawled 10-22 to 11-17). `/dp/attitude/` ✗ still "Excluded by ‘noindex’ tag", last crawled 2026-10-08, before the pilot; live page is `index, follow` and in the sitemap. `attitude dp` queries: 0 in the review window; 7 image impressions in the 28d to 12-09 (`attitude lion dp for whatsapp` 6, pos 52), landing on the lion picture page.
+- **Learning:** Partly worked. New picture pages index within days to 4 weeks and draw image impressions, so the pilot's call to scale v1.H stood (batches 3–4 followed). Impressions grew 3–4×, but the site was still in its first indexing ramp, so "faster than the pre-pilot trend" can't be shown. The `/dp/attitude/` fail is a recrawl gap: Google saw `noindex` once on 10-08 and hasn't returned in 2 months despite sitemap + internal links. A page that launches `noindex` can stay stuck after the tag is lifted; next step is a manual URL Inspection → Request indexing.
 
 ## 2026-11-16 — Image-search impressions fell ~30% from the late-October peak (diagnosis, no action yet)
 - **Status:** active
