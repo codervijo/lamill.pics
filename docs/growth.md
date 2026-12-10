@@ -103,3 +103,12 @@ https://search.google.com/search-console directly.
   - Islamic DP queries ~150 → ~0 (`alhamdulillah dp for whatsapp`, `allah in english dp`, `islamic dp for whatsapp in english`); Pakistan 518 → 249, Sri Lanka 252 → 56.
 - **Result:** TBD — review 2026-12-14
 - **Learning:** TBD. At an average position of ~45 (page 4–5) a few places of slippage cut image impressions sharply. Why Google dropped these rankings is unknown; Google-side change or competitor pages are plausible but unverified. Watch whether v1.I's `couple dp for whatsapp` targeting recovers the couple cluster.
+
+## 2026-12-10 — Seasonal Christmas + New Year pages (v1.I) catch December demand on low-KD queries
+- **Status:** active
+- **Hypothesis:** Two new categories with 24 original pictures (12 each, 3 Malayalam per category), targeted at KD ≤ 20 seasonal queries from the 2026-12-03 keyword pull, get crawled and indexed before 12-25 / 01-01 and draw web and image impressions on those queries. It fails if neither category page is indexed by 12-24, or the seasonal queries show no impressions by review.
+- **KPI:** indexing of `/christmas-images/`, `/new-year-images/` and their 24 picture pages; GSC impressions (web + image) on `christmas status for whatsapp`, `christmas and new year images`, `christmas images malayalam`, `new year wishes pictures`; 28d total impressions
+- **Baseline:** 0 impressions on any Christmas / New Year query (GSC 28d to 2026-12-09, web and image). Site 28d: web 2,824 impressions / 20 clicks, image 6,585 / 4; 79 sitemap URLs, 91 pictures.
+- **Action:** v1.I (PRD). Copy + spec in `d668544`; art composed from cached nano-banana-pro renders (24 × $0.15 generated 2026-12-03, re-composed for $0). 26 new sitemap URLs. Home answer links both categories. Live date = push date (not yet pushed 2026-12-10).
+- **Result:** TBD — review 2027-01-07
+- **Learning:** TBD
