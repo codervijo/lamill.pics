@@ -6,7 +6,9 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath as toPath } from 'node:url';
 import sharp from 'sharp';
-import { emptyCategoryPaths, galleryImageFiles, nonCanonicalLanguagePaths, sitemapImages } from './src/lib/catalog.ts';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { THUMB_SIZE, emptyCategoryPaths, galleryImageFiles, nonCanonicalLanguagePaths, sitemapImages } from './src/lib/catalog.ts';
 
 // Image sitemap: each gallery/picture page lists its stable /images/... URLs.
 const pageImages = sitemapImages();
@@ -16,16 +18,22 @@ const emptyCategories = emptyCategoryPaths();
 const nonCanonical = nonCanonicalLanguagePaths();
 
 // Writes a 1080×1080 JPEG next to every gallery WebP in dist/ (same stable
-// path, .jpg) — og:image for WhatsApp previews + the no-JS download file.
+// path, .jpg) — og:image for WhatsApp previews + the no-JS download file —
+// and the v1.J test thumbnails (/images/thumbs/..., treatment pictures only).
 const galleryJpegs = {
   name: 'lamill-gallery-jpegs',
   hooks: {
     'astro:build:done': async ({ dir, logger }) => {
       const out = toPath(dir);
-      for (const { webp, jpeg } of galleryImageFiles()) {
+      let thumbs = 0;
+      for (const { webp, jpeg, thumb } of galleryImageFiles()) {
         await sharp(out + webp.slice(1)).flatten({ background: '#ffffff' }).jpeg({ quality: 86, mozjpeg: true }).toFile(out + jpeg.slice(1));
+        if (!thumb) continue;
+        mkdirSync(dirname(out + thumb.slice(1)), { recursive: true });
+        await sharp(out + webp.slice(1)).resize(THUMB_SIZE, THUMB_SIZE).webp({ quality: 80 }).toFile(out + thumb.slice(1));
+        thumbs++;
       }
-      logger.info(`✓ ${galleryImageFiles().length} gallery JPEGs written`);
+      logger.info(`✓ ${galleryImageFiles().length} gallery JPEGs + ${thumbs} thumbnails written`);
     },
   },
 };

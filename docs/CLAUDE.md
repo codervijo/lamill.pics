@@ -47,8 +47,16 @@ Key mechanics (non-obvious from a skim):
   The model can still draw a white band at the top despite "no borders": say
   the sky "fills the whole upper part right up to the top edge". Keep moons,
   window bars and branches out of the top third (they collide with the text).
+  For a big tree, "branches out of the top third" gets a flat-cut canopy (looks
+  like a panel): ask for the whole tree small and far away in the lower third.
+  White text on a pale sunset sky is hard to read: use `tone: dark` there.
   If the `treg` CLI says `invalid token`, submit via the treg MCP `call` and poll
   `replicate.predictions.get` (no charge for polling).
+- Image-position test (v1.J): pictures outside `THUMB_CONTROL` (`catalog.ts`) show a
+  540 px `/images/thumbs/…` copy everywhere except their own category, language and
+  picture page (`landsOn`); `Artwork`/`Gallery` take a `landing` category for this.
+  Schema and the image sitemap list full-size URLs only on landing pages. A test
+  enforces it. Ends at the growth review (2027-01-08): keep, extend or remove.
 - The `sites1` container runs as root: `pnpm add`/install can make
   `pnpm-lock.yaml` root-owned — `chown 1000:1000` it after.
 

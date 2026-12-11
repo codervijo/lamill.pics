@@ -112,3 +112,21 @@ https://search.google.com/search-console directly.
 - **Action:** v1.I (PRD). Copy + spec in `d668544`; art composed from cached nano-banana-pro renders (24 × $0.15 generated 2026-12-03, re-composed for $0). 26 new sitemap URLs. Home answer links both categories. Live date = push date (not yet pushed 2026-12-10).
 - **Result:** TBD — review 2027-01-07
 - **Learning:** TBD
+
+## 2026-12-11 — Low-KD sub-pages and heading retargets (v1.J) add queries the head-term pages can't win
+- **Status:** active
+- **Hypothesis:** Category headings aimed at KD 61–98 head terms (`couple dp`, `attitude dp`, `birthday wishes with name`) rank only on long-tail variants. Retargeting them to KD ≤ 20 variants, and adding sub-pages with their own copy for KD 10–19 queries (`christian good night images`, `family group dp`, `good morning amma images`, `malayalam good night images`), earns impressions on those queries within 4 weeks. It fails if the 3 new sub-pages and `/good-night-images/malayalam/` aren't indexed by review, or the target queries still show 0 impressions.
+- **KPI:** indexing of `/christian/good-night/`, `/dp/family-group/`, `/good-morning-images/amma/`, `/good-night-images/malayalam/`; GSC impressions (web + image) on queries containing `christian good night`, `family group dp`, `good morning amma`, `malayalam good night` / `good night malayalam`, `happy birthday with name`, `attitude dp for whatsapp`, `couple dp for whatsapp`, `good morning with name`
+- **Baseline:** (GSC 28d 2026-11-11 → 12-08, web / image) `couple dp for whatsapp` 68 / 111, `family group dp` 2 / 37, `good morning amma` 5 / 7; all other target phrases 0 / 0. 105 sitemap URLs, 112 pictures after v1.I.
+- **Action:** v1.J (PRD). Retargets: `/dp/couple/` and `/dp/attitude/` H1 → "… for WhatsApp", `/birthday-wishes/` H1 + title → "Happy Birthday with Name", `/good-morning-images/` title → "… with Name", `query` on `/christian/good-morning/`. 21 new pictures ($3.60: 24 renders × $0.15, incl. 3 re-rolls) and reuse via `also_in`: `/christian/good-night/` 9, `/dp/family-group/` 7, `/good-morning-images/amma/` 7, Malayalam good night 7 → `/good-night-images/malayalam/`. Sitemap 105 → 130 URLs. Live date = push date.
+- **Result:** TBD — review 2027-01-08
+- **Learning:** TBD
+
+## 2026-12-11 — One landing page set per image (v1.J test) lifts image-search position
+- **Status:** active
+- **Hypothesis:** Each gallery image's full-size URL was embedded on up to ~10 pages (its category, hub, `also_in` pages, picture page, related strips, home), splitting the signals Google Images uses to rank it and pick a landing page. Showing a 540 px thumbnail everywhere except the image's own category, language and picture pages moves treatment images' average image-search position up relative to control. It fails if the treatment-vs-control position gap doesn't narrow by review (treatment was already better at baseline, so the comparison is the change in each, not the levels).
+- **KPI:** GSC image-search impressions and impression-weighted avg position for treatment vs control landing pages (control = pages under `/dp/couple/` and `/good-morning-images/` except `/amma/`; treatment = all other pages), 28d windows
+- **Baseline:** (GSC image, 2026-11-11 → 12-08) control 9 pages, 4,759 impressions, 4 clicks, pos 50.3; treatment 8 pages, 2,569 impressions, 0 clicks, pos 35.9.
+- **Action:** v1.J: `THUMB_CONTROL` / `landsOn` in `catalog.ts`; 89 thumbnails written at build under `/images/thumbs/`; category/collection schema and image sitemap list only landing pages per image; test asserts no treatment full-size URL off its landing pages. Confounds: v1.J sub-pages and the Christmas season ship in the same window.
+- **Result:** TBD — review 2027-01-08
+- **Learning:** TBD

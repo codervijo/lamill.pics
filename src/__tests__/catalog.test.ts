@@ -5,11 +5,11 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import data from '../data/gallery.json';
 import planned from '../data/gallery-placeholders.json';
-import { assertNoPathCollisions, categoryPath, categoryPictures, catalogCategories, catalogPictures, imagePath, inCategory, jpegPath, languagePages, languagePath, nonCanonicalLanguagePaths, pageTitle, parentCategory, picturePath, relatedCategories, relatedPictures, sitemapImages, LANGUAGES } from '../lib/catalog';
+import { assertNoPathCollisions, categoryPath, categoryPictures, catalogCategories, catalogPictures, hasThumb, imagePath, thumbPath, inCategory, jpegPath, languagePages, languagePath, nonCanonicalLanguagePaths, pageTitle, parentCategory, picturePath, relatedCategories, relatedPictures, sitemapImages, LANGUAGES } from '../lib/catalog';
 import { galleryGaps } from '../lib/catalog-report';
 import { detectLanguage } from '../lib/track';
 
-const ART = ['flowers', 'friends', 'islamic', 'birthday', 'couple', 'night', 'sunrise', 'tea', 'lion', 'friends-sunset', 'cake', 'nilavilakku', 'mosque-dusk', 'backwaters-boat', 'tea-tumbler', 'hibiscus', 'misty-forest', 'lake-dock', 'couple-hands-tea', 'village-night', 'moon-palms', 'hiker-dawn', 'balloons-gift', 'cupcake', 'eagle', 'god-bless-field', 'hill-cross-dawn', 'bible-coffee', 'kerala-church-dawn', 'lantern-window', 'moon-lake', 'moonlit-meadow', 'paddy-night', 'latte-hearts', 'beach-sunset-couple', 'two-swings', 'rain-mugs', 'three-friends-hill', 'four-sneakers', 'five-hands', 'girls-beach', 'friends-jump-sunset', 'campfire-friends', 'two-bicycles', 'rain-umbrella-couple', 'heart-hands-sunset', 'lovebirds-branch', 'rose-balcony-night', 'harbour-night', 'kerala-courtyard-night', 'mountain-lake-stars', 'mountain-eagle-dawn', 'lighthouse-dawn', 'window-flowers-sunrise', 'kerala-sunrise-paddy', 'chocolate-cake-sparklers', 'gift-confetti', 'bouquet-balloons', 'cupcake-row', 'munnar-tea-sunrise', 'jasmine-dew', 'stable-star-night', 'candles-pine', 'fireplace-tree', 'family-tree-silhouette', 'santa-snow-village', 'tree-snow-night', 'couple-mugs-lights', 'ornaments-gold', 'kerala-star-veranda', 'kerala-church-stars', 'crib-candles', 'plum-cake-star', 'sea-sunrise-new', 'path-dawn-field', 'fireworks-city', 'family-sparklers', 'couple-fireworks-hill', 'fireworks-lake', 'road-sunrise', 'friends-sparklers-beach', 'mountain-first-light', 'kochi-fireworks', 'kerala-paddy-dawn-2027', 'kerala-home-sparkler'];
+const ART = ['flowers', 'friends', 'islamic', 'birthday', 'couple', 'night', 'sunrise', 'tea', 'lion', 'friends-sunset', 'cake', 'nilavilakku', 'mosque-dusk', 'backwaters-boat', 'tea-tumbler', 'hibiscus', 'misty-forest', 'lake-dock', 'couple-hands-tea', 'village-night', 'moon-palms', 'hiker-dawn', 'balloons-gift', 'cupcake', 'eagle', 'god-bless-field', 'hill-cross-dawn', 'bible-coffee', 'kerala-church-dawn', 'lantern-window', 'moon-lake', 'moonlit-meadow', 'paddy-night', 'latte-hearts', 'beach-sunset-couple', 'two-swings', 'rain-mugs', 'three-friends-hill', 'four-sneakers', 'five-hands', 'girls-beach', 'friends-jump-sunset', 'campfire-friends', 'two-bicycles', 'rain-umbrella-couple', 'heart-hands-sunset', 'lovebirds-branch', 'rose-balcony-night', 'harbour-night', 'kerala-courtyard-night', 'mountain-lake-stars', 'mountain-eagle-dawn', 'lighthouse-dawn', 'window-flowers-sunrise', 'kerala-sunrise-paddy', 'chocolate-cake-sparklers', 'gift-confetti', 'bouquet-balloons', 'cupcake-row', 'munnar-tea-sunrise', 'jasmine-dew', 'stable-star-night', 'candles-pine', 'fireplace-tree', 'family-tree-silhouette', 'santa-snow-village', 'tree-snow-night', 'couple-mugs-lights', 'ornaments-gold', 'kerala-star-veranda', 'kerala-church-stars', 'crib-candles', 'plum-cake-star', 'sea-sunrise-new', 'path-dawn-field', 'fireworks-city', 'family-sparklers', 'couple-fireworks-hill', 'fireworks-lake', 'road-sunrise', 'friends-sparklers-beach', 'mountain-first-light', 'kochi-fireworks', 'kerala-paddy-dawn-2027', 'kerala-home-sparkler', 'cross-candle-window', 'bible-lamp-bedside', 'boat-lake-night', 'church-lamp-night', 'houseboat-night', 'lotus-pond-night', 'jasmine-window-night', 'beach-lantern-night', 'family-hill-sunset', 'banyan-golden', 'porch-house-dusk', 'hands-bible-prayer', 'nalukettu-dusk', 'cousins-wall-sunset', 'stacked-hands-warm', 'tea-jasmine-sill', 'hills-flowers-sunrise', 'hibiscus-mud-wall', 'kerala-home-palms-dawn', 'roses-dew-morning', 'sunflowers-sunrise'];
 
 describe('gallery data', () => {
   it('every live picture is complete and its WebP exists at the stable path', () => {
@@ -102,6 +102,17 @@ describe.skipIf(!existsSync(join(dist, 'index.html')))('built site', () => {
       const tags = readFileSync(f, 'utf8').match(/<meta name="robots"[^>]*>/g) ?? [];
       expect(tags.length, f).toBe(1);
       if (!tags[0]!.includes('noindex')) expect(tags[0], f).toContain('max-image-preview:large');
+    }
+  });
+  it('v1.J test: a treatment picture shows its full-size image only on its landing pages, its thumbnail elsewhere', () => {
+    const treated = catalogPictures.filter(hasThumb);
+    expect(treated.length).toBeGreaterThan(0);
+    const landing = (p: (typeof treated)[number]) => new Set([categoryPath(p.category), picturePath(p), ...languagePages(p.category).filter(l => l === p.language).map(l => languagePath(p.category, l))]);
+    for (const p of treated) expect(existsSync(join(dist, thumbPath(p))), thumbPath(p)).toBe(true);
+    for (const f of htmlFiles(dist)) {
+      const html = readFileSync(f, 'utf8');
+      const page = f.slice(dist.length).replace(/index\.html$/, '');
+      for (const p of treated) if (html.includes(`${imagePath(p)}"`)) expect(landing(p).has(page), `${p.id} full-size on ${page}`).toBe(true);
     }
   });
   it('every page has og:image and every <img> has explicit width and height', () => {

@@ -7,7 +7,7 @@ import SocialImage from '../components/SocialImage.astro';
 import { CategoryPage, PicturePage } from '../components/pics/experience';
 import { categories, catalog, type Category, type Picture } from '../lib/pics';
 import { galleryFor } from '../lib/gallery-data';
-import { assertNoPathCollisions, catalogPictures, imagePath, jpegPath, languagePages, languagePath, ownCanonical, pageTitle, parentCategory, relatedPictures, LANGUAGES, SITE, type Language } from '../lib/catalog';
+import { assertNoPathCollisions, catalogPictures, imagePath, landsOn, jpegPath, languagePages, languagePath, ownCanonical, pageTitle, parentCategory, relatedPictures, LANGUAGES, SITE, type Language } from '../lib/catalog';
 
 export function getStaticPaths() {
   assertNoPathCollisions();
@@ -92,7 +92,7 @@ const graph = props.kind === 'picture' ? [
     description,
     inLanguage: [...new Set(gallery.map((p) => p.language).filter(Boolean))],
     isPartOf: { '@id': `${SITE}/#website` },
-    ...(gallery.length ? { image: gallery.map((p) => new URL(imagePath({ category: p.category, slug: p.slug! }), SITE).href) } : {}),
+    ...(gallery.length ? { image: gallery.filter((p) => landsOn(p, category.slug)).map((p) => new URL(imagePath({ category: p.category, slug: p.slug! }), SITE).href) } : {}),
   },
   breadcrumb,
   ...(faq.length ? [{

@@ -33,6 +33,17 @@ export const imagePath = (p: { category: string; slug: string }) => `/images/${p
 // JPEG twin of every gallery WebP, written at build time (astro.config.mjs) —
 // og:image for WhatsApp previews and the no-JS 1080×1080 download.
 export const jpegPath = (p: { category: string; slug: string }) => `/images/${p.category}/${p.slug}.jpg`;
+// v1.J image-position test (docs/growth.md 2026-12-11): a "treatment" picture shows its
+// full-size URL only on the pages that land it — its own category, language and picture
+// page. Everywhere else (hubs, also_in pages, related strips, home) it shows a 540 px
+// thumbnail, so Google sees one set of pages per image. Control categories keep the
+// full-size image everywhere, for comparison.
+export const THUMB_CONTROL = new Set(['dp/couple', 'good-morning-images']);
+export const THUMB_SIZE = 540;
+export const hasThumb = (p: { category: string }) => !THUMB_CONTROL.has(p.category);
+export const thumbPath = (p: { category: string; slug: string }) => `/images/thumbs/${p.category}/${p.slug}.webp`;
+/** Whether a page whose own category is `pageCategory` lands this picture (shows the full-size image). */
+export const landsOn = (p: { category: string }, pageCategory?: string) => !hasThumb(p) || p.category === pageCategory;
 export const picturePath = (p: { category: string; slug: string }) => `/${p.category}/${p.slug}/`;
 export const categoryPath = (slug: string) => `/${slug}/`;
 
@@ -108,10 +119,10 @@ export function assertNoPathCollisions(): void {
 /** Absolute image URLs per page path, for the image sitemap. */
 export function sitemapImages(): Map<string, string[]> {
  const map = new Map<string, string[]>();
- for (const c of catalogCategories) map.set(categoryPath(c.slug), categoryPictures(c.slug).map(p => SITE + imagePath(p)));
- for (const c of catalogCategories) for (const l of languagePages(c.slug).filter(ownCanonical)) map.set(languagePath(c.slug, l), categoryPictures(c.slug).filter(p => p.language === l).map(p => SITE + imagePath(p)));
+ for (const c of catalogCategories) map.set(categoryPath(c.slug), categoryPictures(c.slug).filter(p => landsOn(p, c.slug)).map(p => SITE + imagePath(p)));
+ for (const c of catalogCategories) for (const l of languagePages(c.slug).filter(ownCanonical)) map.set(languagePath(c.slug, l), categoryPictures(c.slug).filter(p => p.language === l && landsOn(p, c.slug)).map(p => SITE + imagePath(p)));
  for (const p of catalogPictures) map.set(picturePath(p), [SITE + imagePath(p)]);
  return map;
 }
 
-export const galleryImageFiles = () => catalogPictures.map(p => ({ webp: imagePath(p), jpeg: jpegPath(p) }));
+export const galleryImageFiles = () => catalogPictures.map(p => ({ webp: imagePath(p), jpeg: jpegPath(p), thumb: hasThumb(p) ? thumbPath(p) : undefined }));

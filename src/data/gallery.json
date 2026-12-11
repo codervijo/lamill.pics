@@ -165,9 +165,9 @@
       "art": "flowers",
       "query": "good morning images",
       "h1": "Good Morning Images",
-      "title": "Good Morning Images for WhatsApp, Free",
+      "title": "Good Morning Images with Name, Free",
       "description": "Original good morning images with flowers, sunrise and tea, in English, Malayalam and Hindi. Download free, or put your own words on one first.",
-      "answer": "These are original good morning images you can download and send on WhatsApp for free, with no sign-up. There are 18, each a square 1080 × 1080 picture with the greeting set as real text, in English, Malayalam (സുപ്രഭാതം) or Hindi (सुप्रभात): flowers, sunrises over hills and backwaters, tea, and a few with a blessing or a Bible verse. Tap a picture to open it, then download it as it is or type your own words onto it first.",
+      "answer": "These are original good morning images you can download and send on WhatsApp for free, with no sign-up. There are 24, each a square 1080 × 1080 picture with the greeting set as real text, in English, Malayalam (സുപ്രഭാതം) or Hindi (सुप्रभात): flowers, sunrises over hills and backwaters, tea, a set made for Amma, and a few with a blessing or a Bible verse. Tap a picture to open it, then download it as it is or type your own words, such as a name, onto it first.",
       "sections": [
         {
           "heading": "Choosing a morning picture for the person you are sending it to",
@@ -216,10 +216,72 @@
         "example": "Good morning Amma, Malayalam, flowers"
       },
       "related": [
+        "good-morning-images/amma",
         "christian/good-morning",
         "good-night-images",
         "motivational-images",
         "birthday-wishes"
+      ]
+    },
+    {
+      "slug": "good-morning-images/amma",
+      "name": "Good Morning Amma",
+      "short": "Amma",
+      "intro": "A good morning picture made for your mother.",
+      "card": "Morning wishes for Amma, in English and Malayalam",
+      "target": 6,
+      "art": "tea-jasmine-sill",
+      "query": "good morning amma images",
+      "h1": "Good Morning Amma Images",
+      "title": "Good Morning Amma Images, Free to Send",
+      "description": "Good morning images for Amma: tea, flowers and Kerala mornings with “Good morning, Amma.” or സുപ്രഭാതം അമ്മേ. Free to download and send.",
+      "answer": "These are good morning images made for a mother, to send Amma before she has had her first tea. There are 7, all free square pictures: tea with jasmine, hibiscus, roses, sunflowers and Kerala homes at dawn, with “Good morning, Amma.”, “Good morning, Mom.” and, in Malayalam, സുപ്രഭാതം അമ്മേ. You can replace the words with your own, such as the name you call her.",
+      "sections": [
+        {
+          "heading": "A morning message for a mother far away",
+          "body": [
+            "For a son or daughter working in another city or in the Gulf, a picture each morning is often the first sign of the day that all is well. It takes a few seconds to send and needs no reply. Changing the picture from day to day keeps it from looking like a forwarded message."
+          ]
+        },
+        {
+          "heading": "Writing Amma, Mummy or Ammachi on the picture",
+          "body": [
+            "Not every family says Amma. Open a picture and type the whole greeting the way you say it, for example “Good morning, Mummy” or “Good morning, Ammachi. Love you.”, under “Add a name or message”. Your words replace the greeting on the picture, in English or Malayalam, up to 120 characters."
+          ]
+        },
+        {
+          "heading": "Malayalam good morning wishes for Amma",
+          "body": [
+            "സുപ്രഭാതം അമ്മേ means “good morning, Mother”, using the form you use when speaking to her. Under it the pictures carry സ്നേഹത്തോടെ (“with love”), ഒരുപാട് സ്നേഹത്തോടെ (“with lots of love”) or നല്ലൊരു ദിവസം ആശംസിക്കുന്നു (“wishing you a good day”). The Malayalam is set as real text, so it reads correctly on her phone."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I change “Amma” to Mummy or Ammachi?",
+          "a": "Yes. Type the whole greeting as you say it, such as “Good morning, Ammachi”. It replaces the words on the picture."
+        },
+        {
+          "q": "Are the good morning Amma images free?",
+          "a": "Yes. Every picture here is free to download and send on WhatsApp, with no account."
+        },
+        {
+          "q": "Is there a good morning image for Amma in Malayalam?",
+          "a": "Yes, three, each with സുപ്രഭാതം അമ്മേ: over flowers, over a Kerala home among palms at dawn, and over roses with morning dew."
+        },
+        {
+          "q": "Is there a picture for Amma’s birthday too?",
+          "a": "Yes. The birthday pictures include “Happy Birthday, Amma.” over a bouquet, and you can type her name on any of them."
+        }
+      ],
+      "generator": {
+        "heading": "Write your own morning wish for Amma.",
+        "example": "Good morning Ammachi, Malayalam, jasmine and tea"
+      },
+      "related": [
+        "good-night-images",
+        "birthday-wishes",
+        "christian/good-morning"
       ]
     },
     {
@@ -234,7 +296,7 @@
       "h1": "DP for WhatsApp",
       "title": "DP for WhatsApp: Friends, Couple & Islamic",
       "description": "Square DPs for WhatsApp profiles and group icons: friends, couple and Islamic pictures. Free to download, or type your own words on one first.",
-      "answer": "A DP is the display picture on your WhatsApp profile or group. The pictures here are square, 1080 × 1080, free to download, and sorted into friends group DPs, couple DPs and Islamic DPs. Open one to save it as it is, or replace the wording with your own before you download.",
+      "answer": "A DP is the display picture on your WhatsApp profile or group. The pictures here are square, 1080 × 1080, free to download, and sorted into friends group DPs, family group DPs, couple DPs, Islamic DPs and attitude DPs. Open one to save it as it is, or replace the wording with your own before you download.",
       "sections": [
         {
           "heading": "What makes a picture work as a DP",
@@ -281,6 +343,7 @@
         "dp/couple",
         "dp/islamic",
         "dp/attitude",
+        "dp/family-group",
         "good-morning-images"
       ]
     },
@@ -358,8 +421,8 @@
       "card": "Little pictures for the two of you",
       "target": 30,
       "art": "couple",
-      "query": "couple dp",
-      "h1": "Couple DP",
+      "query": "couple dp for whatsapp",
+      "h1": "Couple DP for WhatsApp",
       "title": "Couple DP for WhatsApp, Free to Download",
       "description": "Couple DPs for WhatsApp: romantic square pictures with a short line you can keep or replace with your own names or date. Free, no sign-up.",
       "answer": "A couple DP is a profile picture that shows the two of you, or stands in for you, on WhatsApp. There are 10 here, all square and free, and none shows a face: couples seen from behind or as silhouettes, hands making a heart or wearing rings, and pairs of things such as two cups, two swings, two bicycles or two lovebirds. Each has a short line you can replace with your names or a date.",
@@ -414,6 +477,72 @@
         "dp",
         "dp/friends",
         "dp/islamic",
+        "birthday-wishes"
+      ]
+    },
+    {
+      "slug": "dp/family-group",
+      "name": "Family Group DP",
+      "short": "Family",
+      "intro": "A group icon for the family chat that everyone recognises.",
+      "card": "Group icons for the family WhatsApp group",
+      "target": 7,
+      "art": "family-hill-sunset",
+      "query": "family group dp",
+      "h1": "Family Group DP",
+      "title": "Family Group DP for WhatsApp, Free",
+      "description": "Family group DPs for your family WhatsApp group: square pictures with a short line you can keep or replace with your family name. Free, no sign-up.",
+      "answer": "A family group DP is the icon of your family’s WhatsApp group, the picture everyone sees next to the group name. There are 7 here, all square and free: a family on a hill at sunset, an old banyan tree, a lit house at dusk, hands folded in prayer over a Bible, hands joined on a table, cousins on a wall, and one in Malayalam, നമ്മുടെ കുടുംബം (“our family”). Each has a short line you can replace with your family name.",
+      "sections": [
+        {
+          "heading": "An icon that still reads at group-list size",
+          "body": [
+            "WhatsApp shows a group icon as a small circle cut from the middle of the picture, next to every message in the chat list. The pictures here keep their subject low and their words short and high in the sky or background, so the line stays inside the circle and readable. None shows a face, so no one in the family has to agree to be the group’s picture."
+          ]
+        },
+        {
+          "heading": "Putting your family name on the group icon",
+          "body": [
+            "Open a picture and type the line you want under “Add a name or message”, for example “The Mathew Family” or “Kurian Family, since 1975”. What you type replaces the words on the picture, so keep it short: two to five words read best at icon size. Then download it and set it as the group icon."
+          ]
+        },
+        {
+          "heading": "Icons for a cousins group or a family prayer group",
+          "body": [
+            "Many families have more than one group: the main one with every aunt and uncle, a cousins group, and sometimes a prayer group. “Cousins by blood, friends by choice.” is made for the cousins group, and “The family that prays together stays together.” over hands folded on a Bible is made for a family prayer group. Using a different icon for each makes it easier to post in the right one."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I change the family WhatsApp group icon?",
+          "a": "Open the group, tap the group name at the top, then tap the group picture and choose the downloaded picture from your gallery. If the group only lets admins edit group info, an admin has to change it."
+        },
+        {
+          "q": "Can I write our family name on the group DP?",
+          "a": "Yes. Type the full line, such as “The Mathew Family”, under “Add a name or message”. It replaces the words on the picture."
+        },
+        {
+          "q": "Will the words be readable when the icon is small?",
+          "a": "Short lines are. The words are set large near the top, inside the circle WhatsApp crops to, so a line of two to five words stays readable in the chat list."
+        },
+        {
+          "q": "Is there a family group DP in Malayalam?",
+          "a": "Yes. നമ്മുടെ കുടുംബം (“our family”) over a Kerala courtyard home lit with oil lamps at dusk. You can replace it with your tharavad or family name in Malayalam."
+        },
+        {
+          "q": "Are the family group DPs free?",
+          "a": "Yes. All 7 are free to download and use as a group icon, with no sign-up."
+        }
+      ],
+      "generator": {
+        "heading": "Put your family name on it.",
+        "example": "The Mathew Family, sunset, warm colours"
+      },
+      "related": [
+        "dp/friends",
+        "dp/couple",
+        "christian/good-night",
         "birthday-wishes"
       ]
     },
@@ -481,7 +610,7 @@
       "card": "Morning blessings and verses to share",
       "target": 30,
       "art": "flowers",
-      "query": null,
+      "query": "christian good morning images",
       "h1": "Christian Good Morning Images",
       "title": "Christian Good Morning Images & Verses",
       "description": "Christian good morning images with a Bible verse or blessing, free to share in your family or church WhatsApp group. Add your own verse first.",
@@ -536,10 +665,84 @@
         "example": "Christian good morning image with Psalm 118:24"
       },
       "related": [
+        "christian/good-night",
         "good-morning-images",
         "good-night-images",
         "motivational-images",
         "birthday-wishes"
+      ]
+    },
+    {
+      "slug": "christian/good-night",
+      "name": "Christian Good Night",
+      "short": "Christian night",
+      "intro": "End the day with a verse, a blessing or a short prayer for rest.",
+      "card": "Night verses, blessings and prayers to share",
+      "target": 4,
+      "art": "church-lamp-night",
+      "query": "christian good night images",
+      "h1": "Christian Good Night Images",
+      "title": "Christian Good Night Images with Bible Verses",
+      "description": "Christian good night images with a Bible verse, blessing or short prayer, free to send to your family or church WhatsApp group before bed.",
+      "answer": "A Christian good night image is a goodnight message built around a Bible verse, a blessing or a short prayer for rest. There are 9 here: Psalm 4:8, Psalm 91:11, Psalm 121:3, Numbers 6:24 and Matthew 11:28 over night skies, lamps and a candle by a cross, blessings such as “Good night. God bless you.”, and two in Malayalam with ശുഭരാത്രി. They are free, and you can replace the words with your own.",
+      "sections": [
+        {
+          "heading": "Bible verses that suit a goodnight message",
+          "body": [
+            "The verses here are ones about rest and protection, which is why they are read at night. Psalm 4:8 (“In peace I will lie down and sleep.”) is the plainest bedtime verse in the Bible. Psalm 121:3 (“He who watches over you will not slumber.”) and Psalm 91:11 (“He will command his angels concerning you.”) suit someone travelling, in hospital or living alone.",
+            "Matthew 11:28 (“Come to me… and I will give you rest.”) is for the end of a hard day, and Numbers 6:24 (“The Lord bless you and keep you.”) is the start of the blessing many parents say over their children at bedtime. Each reference is printed in small text under the verse, so it can be looked up."
+          ]
+        },
+        {
+          "heading": "A blessing or prayer instead of a verse",
+          "body": [
+            "A short blessing can say as much as a verse in a family group where not everyone reads Scripture. “Good night. God bless you.” over a lantern in a window and “Good night. Sleep in God’s care.” over a harbour at night are the two here. They are easy to send every night without repeating the same verse."
+          ]
+        },
+        {
+          "heading": "Christian good night wishes in Malayalam",
+          "body": [
+            "Two pictures carry ശുഭരാത്രി (“good night”) with a blessing under it: ദൈവം കാത്തുരക്ഷിക്കട്ടെ (“may God protect you”) and ദൈവം അനുഗ്രഹിക്കട്ടെ (“may God bless you”), over a Kerala night and a small church with a lamp at its door. The Malayalam is typeset as real text, so the letters join correctly even at the size WhatsApp shows them."
+          ]
+        },
+        {
+          "heading": "Sending a goodnight verse to a church or prayer group",
+          "body": [
+            "In a parish, prayer or family group, a verse picture at night is often a reply to the day’s prayer requests. Send one picture rather than several, and if you want to name someone, type the whole line, for example “Good night, Achachan. Psalm 121:3”, because your words replace the verse on the picture."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Bible verses are on the good night pictures?",
+          "a": "Psalm 4:8, Psalm 121:3, Psalm 91:11 (the first half of the verse), Numbers 6:24 and Matthew 11:28 (shortened). The reference is printed under each verse."
+        },
+        {
+          "q": "Can I put my own night prayer or verse on a picture?",
+          "a": "Yes. Open a picture and type your prayer or verse under “Add a name or message”. It replaces the words on the picture, up to 120 characters, in English or Malayalam."
+        },
+        {
+          "q": "Are the Christian good night images free to download?",
+          "a": "Yes. All of them are free to download and send, with no account or sign-up."
+        },
+        {
+          "q": "Do these pictures also appear with the other good night images?",
+          "a": "Yes. They are part of the good night images too; this page gathers the ones with a verse or a Christian blessing in one place."
+        },
+        {
+          "q": "Is there a Christian good night image in Malayalam?",
+          "a": "Yes, two: ശുഭരാത്രി with ദൈവം കാത്തുരക്ഷിക്കട്ടെ, and ശുഭരാത്രി with ദൈവം അനുഗ്രഹിക്കട്ടെ over a Kerala church at night."
+        }
+      ],
+      "generator": {
+        "heading": "Write your own night prayer on it.",
+        "example": "Good night, God bless you, Psalm 4:8, Malayalam"
+      },
+      "related": [
+        "christian/good-morning",
+        "good-night-images",
+        "christmas-images",
+        "dp/family-group"
       ]
     },
     {
@@ -550,11 +753,11 @@
       "card": "Wishes for their special day — add their name",
       "target": 30,
       "art": "birthday",
-      "query": "birthday wishes with name",
-      "h1": "Birthday Wishes with Name",
-      "title": "Birthday Wishes with Name, Free Image",
-      "description": "Make a birthday wish with their name on it: type your line onto a cake-and-balloons picture and download it free to send on WhatsApp.",
-      "answer": "To send a birthday wish with a name on it, open one of the birthday pictures here, type the wish including their name, and download it. There are 8 square 1080 × 1080 pictures: cakes, cupcakes, balloons, gifts and flowers, with greetings such as “Happy Birthday!”, “Happy Birthday, Amma.” and “Many happy returns of the day.”, and one in Malayalam. All are free and need no sign-up.",
+      "query": "happy birthday with name",
+      "h1": "Happy Birthday with Name",
+      "title": "Happy Birthday with Name, Free Image",
+      "description": "Make a happy birthday picture with their name on it: type your line onto a cake-and-balloons picture and download it free to send on WhatsApp.",
+      "answer": "To make a happy birthday picture with a name on it, open one of the birthday pictures here, type the wish including their name, and download it. There are 8 square 1080 × 1080 pictures: cakes, cupcakes, balloons, gifts and flowers, with greetings such as “Happy Birthday!”, “Happy Birthday, Amma.” and “Many happy returns of the day.”, and one in Malayalam. All are free and need no sign-up.",
       "sections": [
         {
           "heading": "How the name goes on the birthday picture",
@@ -626,7 +829,7 @@
       "h1": "Good Night Images",
       "title": "Good Night Images for WhatsApp, Free",
       "description": "Good night images for WhatsApp: starry skies, still lakes, Bible verses and Malayalam blessings, each with a short line. Free, or add your own words.",
-      "answer": "These are good night images to send on WhatsApp at the end of the day. There are 11, all free square 1080 × 1080 pictures: moonlit and starry skies over lakes, a harbour and Kerala homes, with lines such as “Good night, my love.” and “Good night, Amma.”, two Bible verses, and Malayalam pictures with ശുഭരാത്രി. You can replace the words with your own.",
+      "answer": "These are good night images to send on WhatsApp at the end of the day. There are 19, all free square 1080 × 1080 pictures: moonlit and starry skies over lakes, a harbour, the backwaters and Kerala homes, with lines such as “Good night, my love.” and “Good night, Amma.”, five Bible verses, and seven Malayalam pictures with ശുഭരാത്രി. You can replace the words with your own.",
       "sections": [
         {
           "heading": "A good night message is usually for one person",
@@ -643,7 +846,13 @@
         {
           "heading": "Good night blessings and verses",
           "body": [
-            "Some families end the day with a blessing rather than a plain good night. Some pictures carry one, such as “Good night. God bless you.” or “Sleep in God’s care.”; two carry a verse, Psalm 4:8 and Psalm 121:3; and one Kerala picture says ദൈവം കാത്തുരക്ഷിക്കട്ടെ, may God keep you safe."
+            "Some families end the day with a blessing rather than a plain good night. Some pictures carry one, such as “Good night. God bless you.” or “Sleep in God’s care.”; five carry a verse, from Psalm 4:8 to Matthew 11:28, and are gathered with the blessings on the Christian good night page; and two Kerala pictures add a blessing under ശുഭരാത്രി, ദൈവം കാത്തുരക്ഷിക്കട്ടെ (may God keep you safe) and ദൈവം അനുഗ്രഹിക്കട്ടെ (may God bless you)."
+          ]
+        },
+        {
+          "heading": "Malayalam good night images",
+          "body": [
+            "Seven pictures say ശുഭരാത്രി (“good night”), most with a second line under it: സുഖമായി ഉറങ്ങൂ (“sleep well”) over a houseboat on the backwaters, നല്ല സ്വപ്നങ്ങൾ (“sweet dreams”) over a lotus pond, ശുഭരാത്രി അമ്മേ for a mother, and ശുഭരാത്രി, കൂട്ടുകാരേ for a friends group. The Malayalam filter above shows only these."
           ]
         }
       ],
@@ -654,7 +863,7 @@
         },
         {
           "q": "What do the good night pictures say?",
-          "a": "Most say good night in a few words, some to a particular person (“Good night, my love.”, “Good night, Amma.”), some with a blessing (“Good night. God bless you.”), two with a Bible verse (Psalm 4:8 and Psalm 121:3), and two in Malayalam with ശുഭരാത്രി. Open a picture to see its full wording."
+          "a": "Most say good night in a few words, some to a particular person (“Good night, my love.”, “Good night, Amma.”), some with a blessing (“Good night. God bless you.”), five with a Bible verse (Psalm 4:8, Psalm 121:3, Psalm 91:11, Numbers 6:24 and Matthew 11:28), and seven in Malayalam with ശുഭരാത്രി. Open a picture to see its full wording."
         },
         {
           "q": "Can I add a name to the good night image?",
@@ -676,6 +885,7 @@
       "related": [
         "good-morning-images",
         "motivational-images",
+        "christian/good-night",
         "christian/good-morning",
         "birthday-wishes"
       ]
@@ -688,9 +898,9 @@
       "card": "Bold DPs that say it for you",
       "target": 30,
       "art": "lion",
-      "query": "attitude dp",
-      "h1": "Attitude DP",
-      "title": "Attitude DP for WhatsApp",
+      "query": "attitude dp for whatsapp",
+      "h1": "Attitude DP for WhatsApp",
+      "title": "Attitude DP for WhatsApp: Bold Lines, Free",
       "description": "Attitude DPs for WhatsApp: bold square pictures with a short, confident line you can keep or replace with your own. Free, no sign-up.",
       "answer": "An attitude DP is a profile picture that says something about you without a long status: a bold image and a few confident words. The ones here are free square pictures: a lion lit gold against black with “Born to stand out.”, and an eagle over dark mountains with “Rise above.” You can replace the line with your own.",
       "sections": [
@@ -900,7 +1110,10 @@
       "tone": "dark",
       "h1": "Good Morning Amma Image in Malayalam",
       "description": "സുപ്രഭാതം അമ്മേ: a Malayalam good morning image made for sending to your mother. Free to download, or change the name for someone else.",
-      "about": "സുപ്രഭാതം അമ്മേ (“Good morning, Amma”) in Malayalam, with സ്നേഹത്തോടെ, എന്നും (“with love, always”) below it, over a meadow of pink flowers. It is made for sending to your mother. For a father or grandmother, type സുപ്രഭാതം with അച്ഛാ or അമ്മൂമ്മേ instead and download a new copy."
+      "about": "സുപ്രഭാതം അമ്മേ (“Good morning, Amma”) in Malayalam, with സ്നേഹത്തോടെ, എന്നും (“with love, always”) below it, over a meadow of pink flowers. It is made for sending to your mother. For a father or grandmother, type സുപ്രഭാതം with അച്ഛാ or അമ്മൂമ്മേ instead and download a new copy.",
+      "also_in": [
+        "good-morning-images/amma"
+      ]
     },
     {
       "id": "morning-hindi",
@@ -1336,7 +1549,10 @@
       "tone": "light",
       "h1": "Good Night God Bless You Image",
       "description": "“Good night. God bless you.” over a candle lantern glowing on a window sill under a starry sky. A free good night blessing image for WhatsApp.",
-      "about": "A candle lantern glowing on a wooden window sill at night, with a deep blue, starry sky through the glass behind it. “Good night. God bless you.” is set in the sky above the lantern. It suits a parent, a grandparent or a church group at the end of the day. Type a name or your own blessing to replace both lines."
+      "about": "A candle lantern glowing on a wooden window sill at night, with a deep blue, starry sky through the glass behind it. “Good night. God bless you.” is set in the sky above the lantern. It suits a parent, a grandparent or a church group at the end of the day. Type a name or your own blessing to replace both lines.",
+      "also_in": [
+        "christian/good-night"
+      ]
     },
     {
       "id": "good-night-images-todo-04",
@@ -1365,7 +1581,10 @@
       "tone": "light",
       "h1": "Good Night Bible Verse Image: Psalm 4:8",
       "description": "“In peace I will lie down and sleep.” Psalm 4:8 over a moonlit meadow with a lone lit cottage. A free good night Bible verse image.",
-      "about": "A quiet meadow at night with a full moon rising on the right, fireflies in the grass and one small cottage with a lit window in the distance. Psalm 4:8, “In peace I will lie down and sleep.”, is set in the open sky, with the reference underneath. To use another verse, type it with its reference; your text replaces both lines."
+      "about": "A quiet meadow at night with a full moon rising on the right, fireflies in the grass and one small cottage with a lit window in the distance. Psalm 4:8, “In peace I will lie down and sleep.”, is set in the open sky, with the reference underneath. To use another verse, type it with its reference; your text replaces both lines.",
+      "also_in": [
+        "christian/good-night"
+      ]
     },
     {
       "id": "good-night-images-todo-06",
@@ -1380,7 +1599,10 @@
       "tone": "light",
       "h1": "Malayalam Good Night Blessing Image",
       "description": "ശുഭരാത്രി with ദൈവം കാത്തുരക്ഷിക്കട്ടെ (may God keep you safe) over a Kerala home among paddy fields at night. A free Malayalam good night image.",
-      "about": "A tiled-roof Kerala house with a warm lit doorway among coconut palms and paddy fields under a starry night sky. ശുഭരാത്രി (good night) is set in the sky, with ദൈവം കാത്തുരക്ഷിക്കട്ടെ, may God keep you safe, underneath. Type your own words in Malayalam or English to replace both lines."
+      "about": "A tiled-roof Kerala house with a warm lit doorway among coconut palms and paddy fields under a starry night sky. ശുഭരാത്രി (good night) is set in the sky, with ദൈവം കാത്തുരക്ഷിക്കട്ടെ, may God keep you safe, underneath. Type your own words in Malayalam or English to replace both lines.",
+      "also_in": [
+        "christian/good-night"
+      ]
     },
     {
       "id": "dp-couple-todo-02",
@@ -1605,7 +1827,10 @@
       "tone": "light",
       "h1": "Good Night, Sleep in God’s Care Image",
       "description": "“Good night. Sleep in God’s care.” over small boats resting in a calm harbour under a starry sky. A free good night blessing image for WhatsApp.",
-      "about": "Small boats lie at rest on the calm water of a harbour at night, with the lights of the shore and dark hills behind them under a starry sky. “Good night. Sleep in God’s care.” is set in the sky. It suits a parent, a grandparent or a prayer group. Type a name or your own blessing to replace the line."
+      "about": "Small boats lie at rest on the calm water of a harbour at night, with the lights of the shore and dark hills behind them under a starry sky. “Good night. Sleep in God’s care.” is set in the sky. It suits a parent, a grandparent or a prayer group. Type a name or your own blessing to replace the line.",
+      "also_in": [
+        "christian/good-night"
+      ]
     },
     {
       "id": "good-night-images-todo-09",
@@ -1634,7 +1859,10 @@
       "tone": "light",
       "h1": "Good Night Bible Verse Image: Psalm 121:3",
       "description": "“He who watches over you will not slumber.” Psalm 121:3 over a starry sky and a still mountain lake. A free good night Bible verse image.",
-      "about": "Dark mountains stand over a perfectly still lake at night, with the stars of a deep blue sky reflected in the water. Psalm 121:3, “He who watches over you will not slumber.”, is set in the sky, with the reference underneath. For a different verse, type the words and the reference together; they replace both lines."
+      "about": "Dark mountains stand over a perfectly still lake at night, with the stars of a deep blue sky reflected in the water. Psalm 121:3, “He who watches over you will not slumber.”, is set in the sky, with the reference underneath. For a different verse, type the words and the reference together; they replace both lines.",
+      "also_in": [
+        "christian/good-night"
+      ]
     },
     {
       "id": "christian-good-morning-todo-07",
@@ -2135,6 +2363,324 @@
       "h1": "Malayalam New Year Wishes: നന്മ നിറഞ്ഞ വർഷം",
       "description": "പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു over a sparkler at a Kerala house. A free Malayalam New Year wish.",
       "about": "A hand holding a lit sparkler in front of a traditional tiled Kerala house with a lamplit veranda. The words are പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു (“wishing you a year full of goodness”) underneath. It is a fuller Malayalam wish for elders and family groups."
+    },
+    {
+      "id": "cross-candle-window",
+      "slug": "christian-good-night-psalm-91-11",
+      "category": "christian/good-night",
+      "language": "en",
+      "status": "live",
+      "art": "cross-candle-window",
+      "title": "Candle and cross at a night window",
+      "text": "He will command his angels\nconcerning you.",
+      "subtitle": "Psalm 91:11",
+      "tone": "light",
+      "h1": "Christian Good Night: Psalm 91:11",
+      "description": "Psalm 91:11, “He will command his angels concerning you,” over a candle and a small cross at a night window. Free to send before bed.",
+      "about": "A small wooden cross and a lit candle stand on a windowsill, with the lights of a village far below in the dark. The line is the first half of Psalm 91:11; the verse goes on “to guard you in all your ways.” It is a goodnight for someone travelling, unwell or far from home.",
+      "also_in": [
+        "good-night-images"
+      ]
+    },
+    {
+      "id": "bible-lamp-bedside",
+      "slug": "christian-good-night-numbers-6-24",
+      "category": "christian/good-night",
+      "language": "en",
+      "status": "live",
+      "art": "bible-lamp-bedside",
+      "title": "Open Bible by a bedside lamp",
+      "text": "The Lord bless you\nand keep you.",
+      "subtitle": "Numbers 6:24",
+      "tone": "light",
+      "h1": "Good Night Blessing: Numbers 6:24",
+      "description": "“The Lord bless you and keep you.” (Numbers 6:24) over an open Bible by a bedside lamp. A free Christian good night image for family.",
+      "about": "An open Bible lies beside a small lamp on a wooden bedside table in a dim room. Numbers 6:24 is the first line of the priestly blessing that goes on “the Lord make his face shine on you”. Many parents say it over their children at bedtime, so it suits a family group.",
+      "also_in": [
+        "good-night-images"
+      ]
+    },
+    {
+      "id": "boat-lake-night",
+      "slug": "christian-good-night-matthew-11-28",
+      "category": "christian/good-night",
+      "language": "en",
+      "status": "live",
+      "art": "boat-lake-night",
+      "title": "Rowing boat on a still night lake",
+      "text": "Come to me…\nand I will give you rest.",
+      "subtitle": "Matthew 11:28",
+      "tone": "light",
+      "h1": "Good Night Verse: Matthew 11:28",
+      "description": "“Come to me… and I will give you rest.” from Matthew 11:28, over a rowing boat by a jetty on a still night lake. Free to download.",
+      "about": "A small rowing boat is tied to a jetty on a lake so still it mirrors the last glow on the far shore. The verse is shortened from Matthew 11:28, “Come to me, all you who are weary and burdened, and I will give you rest.” Send it to someone who has had a hard day.",
+      "also_in": [
+        "good-night-images"
+      ]
+    },
+    {
+      "id": "church-lamp-night",
+      "slug": "christian-good-night-malayalam-daivam-anugrahikkatte",
+      "category": "christian/good-night",
+      "language": "ml",
+      "status": "live",
+      "art": "church-lamp-night",
+      "title": "Kerala church with a lamp at night",
+      "text": "ശുഭരാത്രി",
+      "subtitle": "ദൈവം അനുഗ്രഹിക്കട്ടെ",
+      "tone": "light",
+      "h1": "Malayalam Christian Good Night: ശുഭരാത്രി",
+      "description": "ശുഭരാത്രി, ദൈവം അനുഗ്രഹിക്കട്ടെ (good night, God bless) over a small Kerala church with a lamp at its door. A free Malayalam Christian image.",
+      "about": "A small white church between coconut palms, with one lamp lit at its door under a deep blue sky. ശുഭരാത്രി means “good night” and ദൈവം അനുഗ്രഹിക്കട്ടെ means “may God bless you”. It suits a parish or prayer group, or a grandparent who reads Malayalam.",
+      "also_in": [
+        "good-night-images"
+      ]
+    },
+    {
+      "id": "houseboat-night",
+      "slug": "shubharathri-malayalam-sukhamayi-urangu",
+      "category": "good-night-images",
+      "language": "ml",
+      "status": "live",
+      "art": "houseboat-night",
+      "title": "Houseboat on the backwaters at night",
+      "text": "ശുഭരാത്രി",
+      "subtitle": "സുഖമായി ഉറങ്ങൂ",
+      "tone": "light",
+      "h1": "Malayalam Good Night: സുഖമായി ഉറങ്ങൂ",
+      "description": "ശുഭരാത്രി, സുഖമായി ഉറങ്ങൂ (good night, sleep well) over a lit houseboat on the Kerala backwaters. A free Malayalam good night image.",
+      "about": "A Kerala houseboat with its lights on lies moored on calm backwaters, the palms along the bank doubled in the water. ശുഭരാത്രി is “good night” and സുഖമായി ഉറങ്ങൂ is “sleep well”. It is a gentle one to send to family, or to someone in Kerala from abroad."
+    },
+    {
+      "id": "lotus-pond-night",
+      "slug": "shubharathri-malayalam-nalla-swapnangal",
+      "category": "good-night-images",
+      "language": "ml",
+      "status": "live",
+      "art": "lotus-pond-night",
+      "title": "Lotus pond with fireflies at night",
+      "text": "ശുഭരാത്രി",
+      "subtitle": "നല്ല സ്വപ്നങ്ങൾ",
+      "tone": "light",
+      "h1": "Malayalam Good Night Image: നല്ല സ്വപ്നങ്ങൾ",
+      "description": "ശുഭരാത്രി, നല്ല സ്വപ്നങ്ങൾ (good night, sweet dreams) over pink lotus flowers and fireflies on a village pond. A free Malayalam image.",
+      "about": "Pink lotus flowers and broad leaves float on a dark village pond, with a few fireflies glowing just above the water. നല്ല സ്വപ്നങ്ങൾ means “good dreams”, the Malayalam way to say sweet dreams. It works for a friend, a child or a partner."
+    },
+    {
+      "id": "jasmine-window-night",
+      "slug": "shubharathri-amme-malayalam-good-night",
+      "category": "good-night-images",
+      "language": "ml",
+      "status": "live",
+      "art": "jasmine-window-night",
+      "title": "Jasmine on a windowsill at night",
+      "text": "ശുഭരാത്രി അമ്മേ",
+      "tone": "light",
+      "h1": "Good Night Amma in Malayalam: ശുഭരാത്രി അമ്മേ",
+      "description": "ശുഭരാത്രി അമ്മേ (good night, Amma) over a string of jasmine on a Kerala windowsill at night. A free Malayalam good night image for your mother.",
+      "about": "A string of white jasmine rests on the wooden windowsill of a Kerala home, warm light behind it and the night outside. ശുഭരാത്രി അമ്മേ means “good night, Mother”, the form you use when speaking to her. You can type Ammachi, or whatever you call her, in its place."
+    },
+    {
+      "id": "beach-lantern-night",
+      "slug": "shubharathri-koottukare-malayalam-good-night",
+      "category": "good-night-images",
+      "language": "ml",
+      "status": "live",
+      "art": "beach-lantern-night",
+      "title": "Lantern on a beach at night",
+      "text": "ശുഭരാത്രി, കൂട്ടുകാരേ",
+      "tone": "light",
+      "h1": "Good Night Friends in Malayalam",
+      "description": "ശുഭരാത്രി, കൂട്ടുകാരേ (good night, friends) over a lantern glowing in the sand of a night beach. A free Malayalam image for a friends group.",
+      "about": "A lantern stands in the sand of a quiet beach at night, the edge of each wave catching its light. ശുഭരാത്രി, കൂട്ടുകാരേ means “good night, friends”, said to a whole group at once. Post it in a friends group at the end of a long evening of chat."
+    },
+    {
+      "id": "family-hill-sunset",
+      "slug": "family-group-dp-where-life-begins",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "family-hill-sunset",
+      "title": "Family on a hill at sunset",
+      "text": "Family.\nWhere life begins.",
+      "tone": "light",
+      "h1": "Family Group DP: “Where life begins.”",
+      "description": "“Family. Where life begins.” over a family of four on a hill at sunset. A free family WhatsApp group DP you can rename with your family name.",
+      "about": "A family of four sits together on a grassy hill, seen from behind as silhouettes against an orange and rose sky. No faces are shown, so it can stand for any family. The words sit high in the sky, where they stay readable when WhatsApp crops the icon to a circle."
+    },
+    {
+      "id": "banyan-golden",
+      "slug": "family-group-dp-our-strength",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "banyan-golden",
+      "title": "Old banyan tree at golden hour",
+      "text": "Our family.\nOur strength.",
+      "tone": "dark",
+      "h1": "Family Group DP: “Our family. Our strength.”",
+      "description": "“Our family. Our strength.” over a huge old banyan tree in golden evening light. A free family group icon for a large joint family.",
+      "about": "A huge banyan tree stands alone in a field, its roots and branches spreading wide in the evening light. A banyan keeps putting down new roots from its branches, which is why it so often stands for a family spread across generations and places. It suits a large joint family group."
+    },
+    {
+      "id": "porch-house-dusk",
+      "slug": "family-group-dp-home-is-our-family",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "porch-house-dusk",
+      "title": "House with lit windows at dusk",
+      "text": "Home is where\nour family is.",
+      "tone": "light",
+      "h1": "Family DP: “Home is where our family is.”",
+      "description": "“Home is where our family is.” over a small house with lit windows at dusk. A free WhatsApp DP for a family spread across cities.",
+      "about": "A small house glows at dusk, light in every window and a garden path leading to the door. The line suits a family whose members live in different cities or countries and meet mostly in the group chat. Replace it with the name of the family home if it has one."
+    },
+    {
+      "id": "hands-bible-prayer",
+      "slug": "family-group-dp-prays-together-stays-together",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "hands-bible-prayer",
+      "title": "Hands folded in prayer over a Bible",
+      "text": "The family that prays together\nstays together.",
+      "tone": "light",
+      "h1": "Christian Family Group DP: Prays Together",
+      "description": "“The family that prays together stays together.” over hands of different ages folded over a Bible. A free Christian family group DP.",
+      "about": "Hands of several ages, a grandparent’s beside younger ones, are folded in prayer over an open Bible in lamplight. The saying is a familiar one in Christian homes. It fits a family prayer group, or the group where evening prayer times are shared."
+    },
+    {
+      "id": "nalukettu-dusk",
+      "slug": "family-group-dp-malayalam-nammude-kudumbam",
+      "category": "dp/family-group",
+      "language": "ml",
+      "status": "live",
+      "art": "nalukettu-dusk",
+      "title": "Kerala courtyard home at dusk",
+      "text": "നമ്മുടെ കുടുംബം",
+      "tone": "light",
+      "h1": "Malayalam Family Group DP: നമ്മുടെ കുടുംബം",
+      "description": "നമ്മുടെ കുടുംബം (our family) over a Kerala courtyard home with oil lamps at dusk. A free Malayalam DP for a family WhatsApp group.",
+      "about": "A traditional Kerala home with tiled roofs around an open courtyard, small oil lamps lit along its edge at dusk. നമ്മുടെ കുടുംബം means “our family”. Replace it with your tharavad name, or your family name, to make it your group’s own."
+    },
+    {
+      "id": "cousins-wall-sunset",
+      "slug": "family-group-dp-cousins-friends-by-choice",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "cousins-wall-sunset",
+      "title": "Five cousins watching the sunset",
+      "text": "Cousins by blood,\nfriends by choice.",
+      "tone": "dark",
+      "h1": "Cousins Group DP: “Friends by choice.”",
+      "description": "“Cousins by blood, friends by choice.” over five young people on a wall watching the sunset. A free DP for a cousins WhatsApp group.",
+      "about": "Five young people sit side by side on a low stone wall, seen from behind, watching the sun go down over the fields. Many families have a cousins group next to the main family one, and this is an icon for it. Change the line to the group’s name if it has one."
+    },
+    {
+      "id": "stacked-hands-warm",
+      "slug": "family-group-dp-one-family-one-heart",
+      "category": "dp/family-group",
+      "language": "en",
+      "status": "live",
+      "art": "stacked-hands-warm",
+      "title": "Hands of different ages together",
+      "text": "One family.\nOne heart.",
+      "tone": "light",
+      "h1": "Family Group DP: “One family. One heart.”",
+      "description": "“One family. One heart.” over hands of different ages joined on a wooden table. A free family group DP with room for your family name.",
+      "about": "Hands of different ages, from a grandparent’s to a child’s, rest together on a wooden table in warm evening light. The short line reads well even at the small size of a group icon. It works for a family group, or for a reunion or wedding group that closes afterwards."
+    },
+    {
+      "id": "tea-jasmine-sill",
+      "slug": "good-morning-amma-love-you-always",
+      "category": "good-morning-images/amma",
+      "language": "en",
+      "status": "live",
+      "art": "tea-jasmine-sill",
+      "title": "Tea and jasmine on a sunny sill",
+      "text": "Good morning, Amma.",
+      "subtitle": "Love you always.",
+      "tone": "dark",
+      "h1": "Good Morning Amma: “Love you always.”",
+      "description": "“Good morning, Amma. Love you always.” over a cup of tea and white jasmine on a sunny windowsill. A free good morning image for your mother.",
+      "about": "A cup of tea sits on a sunny windowsill beside a few sprigs of white jasmine, with the soft morning sky behind. It is meant to arrive with her first tea of the day. Replace “Amma” with Mummy, Ammachi or her name; your words replace the whole greeting."
+    },
+    {
+      "id": "hills-flowers-sunrise",
+      "slug": "good-morning-mom-have-a-blessed-day",
+      "category": "good-morning-images/amma",
+      "language": "en",
+      "status": "live",
+      "art": "hills-flowers-sunrise",
+      "title": "Wildflowers and hills at sunrise",
+      "text": "Good morning, Mom.",
+      "subtitle": "Have a blessed day.",
+      "tone": "dark",
+      "h1": "Good Morning Mom: “Have a blessed day.”",
+      "description": "“Good morning, Mom. Have a blessed day.” over pink wildflowers and green hills at sunrise. Free to download and send to your mother.",
+      "about": "Pink wildflowers fill the foreground, with green hills and a gentle sunrise behind. “Have a blessed day” makes it a quietly Christian greeting without a full verse. It is written to Mom, for families who say Mom or Mummy rather than Amma."
+    },
+    {
+      "id": "hibiscus-mud-wall",
+      "slug": "good-morning-amma-thank-you-for-everything",
+      "category": "good-morning-images/amma",
+      "language": "en",
+      "status": "live",
+      "art": "hibiscus-mud-wall",
+      "title": "Red hibiscus on a sunlit wall",
+      "text": "Good morning, Amma.",
+      "subtitle": "Thank you for everything.",
+      "tone": "dark",
+      "h1": "Good Morning Amma: “Thank you for everything.”",
+      "description": "“Good morning, Amma. Thank you for everything.” over red hibiscus against a sunlit wall. A free good morning image to thank your mother.",
+      "about": "Red hibiscus flowers bloom on a green bush against a sunlit cream wall in the early morning. Hibiscus grows by the door of many Kerala homes, so it may look like her own garden. Send it on an ordinary morning; thanks that comes without an occasion often means the most."
+    },
+    {
+      "id": "kerala-home-palms-dawn",
+      "slug": "suprabhatham-amme-malayalam-snehathode",
+      "category": "good-morning-images/amma",
+      "language": "ml",
+      "status": "live",
+      "art": "kerala-home-palms-dawn",
+      "title": "Kerala home among palms at dawn",
+      "text": "സുപ്രഭാതം അമ്മേ",
+      "subtitle": "ഒരുപാട് സ്നേഹത്തോടെ",
+      "tone": "dark",
+      "h1": "Malayalam Good Morning Amma: സ്നേഹത്തോടെ",
+      "description": "സുപ്രഭാതം അമ്മേ, ഒരുപാട് സ്നേഹത്തോടെ (good morning Amma, with lots of love) over a Kerala home among palms at dawn. Free to send.",
+      "about": "A Kerala home with a red tiled roof stands among coconut palms in the first soft light of morning. സുപ്രഭാതം അമ്മേ means “good morning, Mother”, and ഒരുപാട് സ്നേഹത്തോടെ, “with lots of love”, sits under it like a signature. It is one to send from abroad to a mother at home in Kerala."
+    },
+    {
+      "id": "roses-dew-morning",
+      "slug": "suprabhatham-amme-malayalam-nalloru-divasam",
+      "category": "good-morning-images/amma",
+      "language": "ml",
+      "status": "live",
+      "art": "roses-dew-morning",
+      "title": "Pink roses with morning dew",
+      "text": "സുപ്രഭാതം അമ്മേ",
+      "subtitle": "നല്ലൊരു ദിവസം ആശംസിക്കുന്നു",
+      "tone": "dark",
+      "h1": "സുപ്രഭാതം അമ്മേ: Malayalam Good Day Wish",
+      "description": "സുപ്രഭാതം അമ്മേ, നല്ലൊരു ദിവസം ആശംസിക്കുന്നു (good morning Amma, have a good day) over dewy pink roses. A free Malayalam image.",
+      "about": "Pink roses still wet with morning dew catch the sun from the side in a quiet garden. The line under the greeting, നല്ലൊരു ദിവസം ആശംസിക്കുന്നു, means “wishing you a good day”. It is a little more formal, and suits a mother-in-law or an older aunt as well."
+    },
+    {
+      "id": "sunflowers-sunrise",
+      "slug": "good-morning-amma-you-make-every-day-brighter",
+      "category": "good-morning-images/amma",
+      "language": "en",
+      "status": "live",
+      "art": "sunflowers-sunrise",
+      "title": "Sunflower field at sunrise",
+      "text": "Good morning, Amma.",
+      "subtitle": "You make every day brighter.",
+      "tone": "dark",
+      "h1": "Good Morning Amma: “Every day brighter.”",
+      "description": "“Good morning, Amma. You make every day brighter.” over a field of sunflowers at sunrise. A free good morning picture for your mother.",
+      "about": "A field of sunflowers faces the rising sun, the sky above still pale and soft. Young sunflowers turn to follow the sun, which is the idea behind the line. It is a bright, cheerful one for a mother who likes colour, and it works as a WhatsApp status too."
     }
   ]
 }
