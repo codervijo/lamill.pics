@@ -1,7 +1,8 @@
 import { catalog, pictures, promptText, type Picture } from './pics';
 import { categoryPictures } from './catalog';
-const ids = (slug: string) => new Set(categoryPictures(slug).map(p => p.id));
-export const galleryFor = (slug: string): Picture[] => { const set = ids(slug); return catalog.filter(p => set.has(p.id)); };
+const byId = new Map(catalog.map(p => [p.id, p]));
+// Same order as categoryPictures: the hub's own art first, borrowed (also_in) pictures last.
+export const galleryFor = (slug: string): Picture[] => categoryPictures(slug).map(p => byId.get(p.id)!);
 export const morningPictures: Picture[] = galleryFor('good-morning-images');
 export const allPictures: Picture[] = catalog;
 export function mockGenerate(prompt: string): Picture[] {

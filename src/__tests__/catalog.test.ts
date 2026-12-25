@@ -42,6 +42,31 @@ describe('gallery data', () => {
   });
 });
 
+describe('picture counts in copy', () => {
+  it('are never typed by hand: totals use {count}, and every resolved count matches the page', () => {
+    const typed = /There are \d+\b|\b\d+ (free |original )?[A-Za-z ]{0,30}(pictures|images|DPs)\b/;
+    for (const c of data.categories as { slug: string; answer: string; language_answer?: Record<string, string> }[]) {
+      expect(c.answer.replace(/1080 × 1080/g, ''), c.slug).not.toMatch(typed);
+      for (const t of Object.values(c.language_answer ?? {})) expect(t).not.toMatch(typed);
+    }
+    for (const c of catalogCategories) {
+      expect(JSON.stringify(c), c.slug).not.toContain('{count');
+      const m = c.answer.match(/There are (\d+)|^These are (\d+)|^(\d+) free/);
+      if (m) expect(Number(m[1] ?? m[2] ?? m[3]), c.slug).toBe(categoryPictures(c.slug).length);
+      for (const [l, t] of Object.entries(c.language_answer ?? {})) {
+        const n = t.match(/^These are (\d+)/);
+        if (n) expect(Number(n[1]), `${c.slug} ${l}`).toBe(categoryPictures(c.slug).filter(p => p.language === l).length);
+      }
+    }
+  });
+  it('a hub leads with its own art, not a picture borrowed via also_in', () => {
+    for (const c of catalogCategories) {
+      const [lead] = categoryPictures(c.slug);
+      if (lead) expect(lead.category === c.slug || lead.category.startsWith(`${c.slug}/`), c.slug).toBe(true);
+    }
+  });
+});
+
 describe('English language pages', () => {
   it('canonicalise to their category and stay out of the image sitemap', () => {
     const off = nonCanonicalLanguagePaths(); const sm = sitemapImages();

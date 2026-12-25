@@ -12,7 +12,7 @@
       "h1": "Christmas Images for WhatsApp Status",
       "title": "Christmas Images for WhatsApp Status, Free",
       "description": "Christmas pictures with Bible verses, Santa, star lanterns and Malayalam wishes. Post one as your WhatsApp status or send it, free.",
-      "answer": "These are 12 free Christmas images made for a WhatsApp status or a Christmas message: Bible verses for Christmas over a stable and candles, Santa Claus in a snowy village, a lit tree, a Kerala star lantern, a nativity crib, and three in Malayalam (ക്രിസ്മസ് ആശംസകൾ, തിരുപ്പിറവി ആശംസകൾ). Each is a square 1080 × 1080 picture with the words set as real text. Open one to download it, or type your own wish onto it first.",
+      "answer": "These are {count} free Christmas images made for a WhatsApp status or a Christmas message: Bible verses for Christmas over a stable and candles, Santa Claus in a snowy village, a lit tree, a Kerala star lantern, a nativity crib, and three in Malayalam (ക്രിസ്മസ് ആശംസകൾ, തിരുപ്പിറവി ആശംസകൾ). Each is a square 1080 × 1080 picture with the words set as real text. Open one to download it, or type your own wish onto it first.",
       "sections": [
         {
           "heading": "Which Christmas picture to post as your status",
@@ -90,7 +90,7 @@
       "h1": "New Year Wishes Pictures",
       "title": "New Year Wishes Pictures for 2027, Free",
       "description": "New Year wishes pictures with fireworks and sunrises: 2027 greetings for family, your love and friends, Bible verses and Malayalam. Free.",
-      "answer": "These are 12 free New Year wishes pictures for 2027: fireworks over a lake, a city and the Kerala backwaters, first sunrises over the sea and the mountains, a couple watching fireworks, a family and friends with sparklers, two New Year Bible verses, and three Malayalam pictures saying പുതുവത്സരാശംസകൾ. Each is a square 1080 × 1080 image with the wish set as real text. Download one as it is, or type your own New Year wish onto it first.",
+      "answer": "These are {count} free New Year wishes pictures for 2027: fireworks over a lake, a city and the Kerala backwaters, first sunrises over the sea and the mountains, a couple watching fireworks, a family and friends with sparklers, two New Year Bible verses, and {count:ml} Malayalam pictures saying പുതുവത്സരാശംസകൾ. Each is a square 1080 × 1080 image with the wish set as real text. Download one as it is, or type your own New Year wish onto it first.",
       "sections": [
         {
           "heading": "A New Year picture for each person you send to",
@@ -167,7 +167,7 @@
       "h1": "Good Morning Images",
       "title": "Good Morning Images with Name, Free",
       "description": "Original good morning images with flowers, sunrise and tea, in English, Malayalam and Hindi. Download free, or put your own words on one first.",
-      "answer": "These are original good morning images you can download and send on WhatsApp for free, with no sign-up. There are 24, each a square 1080 × 1080 picture with the greeting set as real text, in English, Malayalam (സുപ്രഭാതം) or Hindi (सुप्रभात): flowers, sunrises over hills and backwaters, tea, a set made for Amma, and a few with a blessing or a Bible verse. Tap a picture to open it, then download it as it is or type your own words, such as a name, onto it first.",
+      "answer": "These are original good morning images you can download and send on WhatsApp for free, with no sign-up. There are {count}, each a square 1080 × 1080 picture with the greeting set as real text, in English, Malayalam (സുപ്രഭാതം) or Hindi (सुप्रभात): flowers, sunrises over hills and backwaters, tea, a set made for Amma, and a few with a blessing or a Bible verse. Tap a picture to open it, then download it as it is or type your own words, such as a name, onto it first.",
       "sections": [
         {
           "heading": "Choosing a morning picture for the person you are sending it to",
@@ -221,7 +221,10 @@
         "good-night-images",
         "motivational-images",
         "birthday-wishes"
-      ]
+      ],
+      "language_answer": {
+        "ml": "These are {count} free Malayalam good morning images for WhatsApp, each saying സുപ്രഭാതം or ശുഭദിനം with a short second line set as real Malayalam text: tea hills and backwaters at sunrise, a nilavilakku lamp, jasmine, hibiscus, mornings made for Amma and Achan, and two Christian pictures, one with Psalm 118:24. Open one to download it, or replace the words with your own Malayalam line first."
+      }
     },
     {
       "slug": "good-morning-images/amma",
@@ -235,7 +238,7 @@
       "h1": "Good Morning Amma Images",
       "title": "Good Morning Amma Images, Free to Send",
       "description": "Good morning images for Amma: tea, flowers and Kerala mornings with “Good morning, Amma.” or സുപ്രഭാതം അമ്മേ. Free to download and send.",
-      "answer": "These are good morning images made for a mother, to send Amma before she has had her first tea. There are 7, all free square pictures: tea with jasmine, hibiscus, roses, sunflowers and Kerala homes at dawn, with “Good morning, Amma.”, “Good morning, Mom.” and, in Malayalam, സുപ്രഭാതം അമ്മേ. You can replace the words with your own, such as the name you call her.",
+      "answer": "These are good morning images made for a mother, to send Amma before she has had her first tea. There are {count}, all free square pictures: tea with jasmine, hibiscus, roses, sunflowers and Kerala homes at dawn, with “Good morning, Amma.”, “Good morning, Mom.” and, in Malayalam, സുപ്രഭാതം അമ്മേ. You can replace the words with your own, such as the name you call her.",
       "sections": [
         {
           "heading": "A morning message for a mother far away",
@@ -359,7 +362,7 @@
       "h1": "Friends Group DP",
       "title": "Friends Group DP for WhatsApp Groups",
       "description": "Friends group DPs for your WhatsApp group icon. Free square pictures you can download as they are, or put your group's name on first.",
-      "answer": "A friends group DP is the icon for your WhatsApp group, so it should stand for the whole gang and still read when it is tiny. There are 8 square pictures here, all free: friends seen from behind on hills and beaches, hands stacked together, sneakers in a circle and a campfire with a Malayalam line. Each has a short line you can keep or replace with your group's name.",
+      "answer": "A friends group DP is the icon for your WhatsApp group, so it should stand for the whole gang and still read when it is tiny. There are {count} square pictures here, all free: friends seen from behind on hills and beaches, hands stacked together, sneakers in a circle and a campfire with a Malayalam line. Each has a short line you can keep or replace with your group's name.",
       "sections": [
         {
           "heading": "A group icon is seen small, by everyone in the group",
@@ -425,7 +428,7 @@
       "h1": "Couple DP for WhatsApp",
       "title": "Couple DP for WhatsApp, Free to Download",
       "description": "Couple DPs for WhatsApp: romantic square pictures with a short line you can keep or replace with your own names or date. Free, no sign-up.",
-      "answer": "A couple DP is a profile picture that shows the two of you, or stands in for you, on WhatsApp. There are 10 here, all square and free, and none shows a face: couples seen from behind or as silhouettes, hands making a heart or wearing rings, and pairs of things such as two cups, two swings, two bicycles or two lovebirds. Each has a short line you can replace with your names or a date.",
+      "answer": "A couple DP is a profile picture that shows the two of you, or stands in for you, on WhatsApp. There are {count} here, all square and free, and none shows a face: couples seen from behind or as silhouettes, hands making a heart or wearing rings, and pairs of things such as two cups, two swings, two bicycles or two lovebirds. Each has a short line you can replace with your names or a date.",
       "sections": [
         {
           "heading": "Why an illustrated couple DP instead of a photo",
@@ -492,7 +495,7 @@
       "h1": "Family Group DP",
       "title": "Family Group DP for WhatsApp, Free",
       "description": "Family group DPs for your family WhatsApp group: square pictures with a short line you can keep or replace with your family name. Free, no sign-up.",
-      "answer": "A family group DP is the icon of your family’s WhatsApp group, the picture everyone sees next to the group name. There are 7 here, all square and free: a family on a hill at sunset, an old banyan tree, a lit house at dusk, hands folded in prayer over a Bible, hands joined on a table, cousins on a wall, and one in Malayalam, നമ്മുടെ കുടുംബം (“our family”). Each has a short line you can replace with your family name.",
+      "answer": "A family group DP is the icon of your family’s WhatsApp group, the picture everyone sees next to the group name. There are {count} here, all square and free: a family on a hill at sunset, an old banyan tree, a lit house at dusk, hands folded in prayer over a Bible, hands joined on a table, cousins on a wall, and one in Malayalam, നമ്മുടെ കുടുംബം (“our family”). Each has a short line you can replace with your family name.",
       "sections": [
         {
           "heading": "An icon that still reads at group-list size",
@@ -614,7 +617,7 @@
       "h1": "Christian Good Morning Images",
       "title": "Christian Good Morning Images & Verses",
       "description": "Christian good morning images with a Bible verse or blessing, free to share in your family or church WhatsApp group. Add your own verse first.",
-      "answer": "A Christian good morning image is a morning greeting built around a Bible verse or a short blessing. There are 11 here: verses from the Psalms, Proverbs, Isaiah, Lamentations and John set over sunrises, lakes and mountains, short blessings such as “God bless you” and “Have a blessed day”, and two pictures in Malayalam. They are free to download, and you can replace the words with your own.",
+      "answer": "A Christian good morning image is a morning greeting built around a Bible verse or a short blessing. There are {count} here: verses from the Psalms, Proverbs, Isaiah, Lamentations and John set over sunrises, lakes and mountains, short blessings such as “God bless you” and “Have a blessed day”, and two pictures in Malayalam. They are free to download, and you can replace the words with your own.",
       "sections": [
         {
           "heading": "Psalm 118:24 as a morning verse",
@@ -684,7 +687,7 @@
       "h1": "Christian Good Night Images",
       "title": "Christian Good Night Images with Bible Verses",
       "description": "Christian good night images with a Bible verse, blessing or short prayer, free to send to your family or church WhatsApp group before bed.",
-      "answer": "A Christian good night image is a goodnight message built around a Bible verse, a blessing or a short prayer for rest. There are 9 here: Psalm 4:8, Psalm 91:11, Psalm 121:3, Numbers 6:24 and Matthew 11:28 over night skies, lamps and a candle by a cross, blessings such as “Good night. God bless you.”, and two in Malayalam with ശുഭരാത്രി. They are free, and you can replace the words with your own.",
+      "answer": "A Christian good night image is a goodnight message built around a Bible verse, a blessing or a short prayer for rest. There are {count} here: Psalm 4:8, Psalm 91:11, Psalm 121:3, Numbers 6:24 and Matthew 11:28 over night skies, lamps and a candle by a cross, blessings such as “Good night. God bless you.”, and two in Malayalam with ശുഭരാത്രി. They are free, and you can replace the words with your own.",
       "sections": [
         {
           "heading": "Bible verses that suit a goodnight message",
@@ -757,7 +760,7 @@
       "h1": "Happy Birthday with Name",
       "title": "Happy Birthday with Name, Free Image",
       "description": "Make a happy birthday picture with their name on it: type your line onto a cake-and-balloons picture and download it free to send on WhatsApp.",
-      "answer": "To make a happy birthday picture with a name on it, open one of the birthday pictures here, type the wish including their name, and download it. There are 8 square 1080 × 1080 pictures: cakes, cupcakes, balloons, gifts and flowers, with greetings such as “Happy Birthday!”, “Happy Birthday, Amma.” and “Many happy returns of the day.”, and one in Malayalam. All are free and need no sign-up.",
+      "answer": "To make a happy birthday picture with a name on it, open one of the birthday pictures here, type the wish including their name, and download it. There are {count} square 1080 × 1080 pictures: cakes, cupcakes, balloons, gifts and flowers, with greetings such as “Happy Birthday!”, “Happy Birthday, Amma.” and “Many happy returns of the day.”, and one in Malayalam. All are free and need no sign-up.",
       "sections": [
         {
           "heading": "How the name goes on the birthday picture",
@@ -829,7 +832,7 @@
       "h1": "Good Night Images",
       "title": "Good Night Images for WhatsApp, Free",
       "description": "Good night images for WhatsApp: starry skies, still lakes, Bible verses and Malayalam blessings, each with a short line. Free, or add your own words.",
-      "answer": "These are good night images to send on WhatsApp at the end of the day. There are 19, all free square 1080 × 1080 pictures: moonlit and starry skies over lakes, a harbour, the backwaters and Kerala homes, with lines such as “Good night, my love.” and “Good night, Amma.”, five Bible verses, and seven Malayalam pictures with ശുഭരാത്രി. You can replace the words with your own.",
+      "answer": "These are good night images to send on WhatsApp at the end of the day. There are {count}, all free square 1080 × 1080 pictures: moonlit and starry skies over lakes, a harbour, the backwaters and Kerala homes, with lines such as “Good night, my love.” and “Good night, Amma.”, five Bible verses, and {count:ml} Malayalam pictures with ശുഭരാത്രി. You can replace the words with your own.",
       "sections": [
         {
           "heading": "A good night message is usually for one person",
@@ -852,7 +855,7 @@
         {
           "heading": "Malayalam good night images",
           "body": [
-            "Seven pictures say ശുഭരാത്രി (“good night”), most with a second line under it: സുഖമായി ഉറങ്ങൂ (“sleep well”) over a houseboat on the backwaters, നല്ല സ്വപ്നങ്ങൾ (“sweet dreams”) over a lotus pond, ശുഭരാത്രി അമ്മേ for a mother, and ശുഭരാത്രി, കൂട്ടുകാരേ for a friends group. The Malayalam filter above shows only these."
+            "{count:ml} pictures say ശുഭരാത്രി (“good night”), most with a second line under it: സുഖമായി ഉറങ്ങൂ (“sleep well”) over a houseboat on the backwaters, നല്ല സ്വപ്നങ്ങൾ (“sweet dreams”) over a lotus pond, ശുഭരാത്രി അമ്മേ for a mother, and ശുഭരാത്രി, കൂട്ടുകാരേ for a friends group. The Malayalam filter above shows only these."
           ]
         }
       ],
@@ -888,7 +891,10 @@
         "christian/good-night",
         "christian/good-morning",
         "birthday-wishes"
-      ]
+      ],
+      "language_answer": {
+        "ml": "These are {count} free Malayalam good night images, each with ശുഭരാത്രി set as real Malayalam text and often a second line, such as സുഖമായി ഉറങ്ങൂ (“sleep well”) or നല്ല സ്വപ്നങ്ങൾ (“sweet dreams”): a full moon over the palms, a houseboat on the backwaters, a lotus pond with fireflies, jasmine on a windowsill for Amma, a lantern for friends, and a Kerala church with a blessing. Download one, or type your own words onto it."
+      }
     },
     {
       "slug": "dp/attitude",
@@ -2192,6 +2198,93 @@
       "about": "A dark plum cake with slices cut, a cup of tea, a pine sprig and fairy lights on a wooden table: the Kerala Christmas table. The words are ക്രിസ്മസ് ആശംസകൾ with സ്നേഹത്തോടെ (“with love”) underneath. It is a homely wish for parents, cousins and family groups."
     },
     {
+      "id": "mountain-first-light",
+      "slug": "hello-2027-new-year-mountain-sunrise",
+      "category": "new-year-images",
+      "language": "en",
+      "status": "live",
+      "art": "mountain-first-light",
+      "title": "First light on the mountains",
+      "text": "Hello, 2027.",
+      "tone": "dark",
+      "h1": "Hello 2027 New Year Image",
+      "description": "The first light of sunrise on misty mountain ridges with “Hello, 2027.” A free New Year picture for your status on New Year’s Day.",
+      "about": "Sunrise touching layered mountain ridges, with mist in the valleys and a clear golden sky. The words are just “Hello, 2027.” It is a quiet New Year’s Day status, and a good one to send to someone who likes the outdoors."
+    },
+    {
+      "id": "kerala-paddy-dawn-2027",
+      "slug": "new-year-malayalam-2027-kerala-sunrise",
+      "category": "new-year-images",
+      "language": "ml",
+      "status": "live",
+      "art": "kerala-paddy-dawn-2027",
+      "title": "Kerala sunrise, New Year 2027",
+      "text": "പുതുവത്സരാശംസകൾ",
+      "subtitle": "2027",
+      "tone": "dark",
+      "h1": "Malayalam New Year 2027 Image: Kerala Sunrise",
+      "description": "പുതുവത്സരാശംസകൾ with 2027 over the sunrise on Kerala paddy fields. A free Malayalam New Year picture for New Year’s Day.",
+      "about": "The sun rising over green paddy fields, with a line of coconut palms on the horizon and mist over the field. The words are പുതുവത്സരാശംസകൾ with 2027 underneath. It is a morning greeting for 1 January, for parents and relatives in Kerala."
+    },
+    {
+      "id": "fireworks-lake",
+      "slug": "happy-new-year-2027-fireworks-lake",
+      "category": "new-year-images",
+      "language": "en",
+      "status": "live",
+      "art": "fireworks-lake",
+      "title": "Fireworks over a lake, 2027",
+      "text": "Happy New Year\n2027",
+      "tone": "light",
+      "h1": "Happy New Year 2027: Fireworks on a Lake",
+      "description": "Colourful fireworks mirrored in a still lake with “Happy New Year 2027”. A free New Year picture to send on 31 December and 1 January.",
+      "about": "Red, green, gold and blue fireworks over a still lake at night, mirrored in the water below a dark tree line. The words are “Happy New Year” and “2027”. It is the plainest New Year greeting here and works for every chat."
+    },
+    {
+      "id": "kochi-fireworks",
+      "slug": "new-year-wishes-malayalam-puthuvalsara-ashamsakal-fireworks",
+      "category": "new-year-images",
+      "language": "ml",
+      "status": "live",
+      "art": "kochi-fireworks",
+      "title": "Fireworks over the Kerala backwaters",
+      "text": "പുതുവത്സരാശംസകൾ",
+      "tone": "light",
+      "h1": "Malayalam New Year Wishes: പുതുവത്സരാശംസകൾ",
+      "description": "പുതുവത്സരാശംസകൾ over fireworks on the Kerala backwaters. A free Malayalam New Year wishes picture with correctly formed letters.",
+      "about": "Fireworks bursting over the Kerala backwaters, with coconut palms and a houseboat along the shore and the colours reflected in the water. പുതുവത്സരാശംസകൾ (“New Year greetings”) is typeset as real Malayalam text, so the long joined word stays intact. It suits family groups in Kerala and abroad."
+    },
+    {
+      "id": "kerala-home-sparkler",
+      "slug": "new-year-malayalam-wishes-nanma-niranja-varsham",
+      "category": "new-year-images",
+      "language": "ml",
+      "status": "live",
+      "art": "kerala-home-sparkler",
+      "title": "Sparkler at a Kerala home",
+      "text": "പുതുവത്സരാശംസകൾ",
+      "subtitle": "നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു",
+      "tone": "light",
+      "h1": "Malayalam New Year Wishes: നന്മ നിറഞ്ഞ വർഷം",
+      "description": "പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു over a sparkler at a Kerala house. A free Malayalam New Year wish.",
+      "about": "A hand holding a lit sparkler in front of a traditional tiled Kerala house with a lamplit veranda. The words are പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു (“wishing you a year full of goodness”) underneath. It is a fuller Malayalam wish for elders and family groups."
+    },
+    {
+      "id": "fireworks-city",
+      "slug": "happy-new-year-2027-wishes-health-peace-joy",
+      "category": "new-year-images",
+      "language": "en",
+      "status": "live",
+      "art": "fireworks-city",
+      "title": "Golden fireworks over the city",
+      "text": "Happy New Year",
+      "subtitle": "May 2027 bring you health, peace and joy.",
+      "tone": "light",
+      "h1": "Happy New Year 2027 Wishes Image",
+      "description": "Golden fireworks over a city river with “Happy New Year” and “May 2027 bring you health, peace and joy.” A free New Year wish picture.",
+      "about": "Golden fireworks bursting over a city skyline, reflected in the river below. The wish reads “Happy New Year” with “May 2027 bring you health, peace and joy.” underneath. It is a complete greeting that suits anyone, from a family group to a colleague."
+    },
+    {
       "id": "sea-sunrise-new",
       "slug": "new-year-bible-verse-revelation-21-5",
       "category": "new-year-images",
@@ -2222,21 +2315,6 @@
       "about": "A dirt path winding through a green field toward misty hills at sunrise. The verse is Jeremiah 29:11 in the wording most modern Bibles use, “For I know the plans I have for you.”, with the reference below. It suits someone facing a new job, a move or exams in the new year."
     },
     {
-      "id": "fireworks-city",
-      "slug": "happy-new-year-2027-wishes-health-peace-joy",
-      "category": "new-year-images",
-      "language": "en",
-      "status": "live",
-      "art": "fireworks-city",
-      "title": "Golden fireworks over the city",
-      "text": "Happy New Year",
-      "subtitle": "May 2027 bring you health, peace and joy.",
-      "tone": "light",
-      "h1": "Happy New Year 2027 Wishes Image",
-      "description": "Golden fireworks over a city river with “Happy New Year” and “May 2027 bring you health, peace and joy.” A free New Year wish picture.",
-      "about": "Golden fireworks bursting over a city skyline, reflected in the river below. The wish reads “Happy New Year” with “May 2027 bring you health, peace and joy.” underneath. It is a complete greeting that suits anyone, from a family group to a colleague."
-    },
-    {
       "id": "family-sparklers",
       "slug": "new-year-family-wishes-sparklers",
       "category": "new-year-images",
@@ -2265,20 +2343,6 @@
       "about": "A couple sitting close on a hilltop, her head on his shoulder, watching fireworks over the city lights far below. The words are “Happy New Year, my love.” Send it to a husband, wife or partner at midnight, or type their name in place of “my love”."
     },
     {
-      "id": "fireworks-lake",
-      "slug": "happy-new-year-2027-fireworks-lake",
-      "category": "new-year-images",
-      "language": "en",
-      "status": "live",
-      "art": "fireworks-lake",
-      "title": "Fireworks over a lake, 2027",
-      "text": "Happy New Year\n2027",
-      "tone": "light",
-      "h1": "Happy New Year 2027: Fireworks on a Lake",
-      "description": "Colourful fireworks mirrored in a still lake with “Happy New Year 2027”. A free New Year picture to send on 31 December and 1 January.",
-      "about": "Red, green, gold and blue fireworks over a still lake at night, mirrored in the water below a dark tree line. The words are “Happy New Year” and “2027”. It is the plainest New Year greeting here and works for every chat."
-    },
-    {
       "id": "road-sunrise",
       "slug": "new-year-new-beginnings-sunrise-road",
       "category": "new-year-images",
@@ -2305,64 +2369,6 @@
       "h1": "Happy New Year Friends Image with Sparklers",
       "description": "Four friends raising sparklers on a beach at night with “Happy New Year, friends!” A free New Year picture for your friends group.",
       "about": "Four friends seen from behind on a beach at night, holding lit sparklers up over the waves. The words are “Happy New Year, friends!” It is made for a friends or college group; type the group’s name in if it has one."
-    },
-    {
-      "id": "mountain-first-light",
-      "slug": "hello-2027-new-year-mountain-sunrise",
-      "category": "new-year-images",
-      "language": "en",
-      "status": "live",
-      "art": "mountain-first-light",
-      "title": "First light on the mountains",
-      "text": "Hello, 2027.",
-      "tone": "dark",
-      "h1": "Hello 2027 New Year Image",
-      "description": "The first light of sunrise on misty mountain ridges with “Hello, 2027.” A free New Year picture for your status on New Year’s Day.",
-      "about": "Sunrise touching layered mountain ridges, with mist in the valleys and a clear golden sky. The words are just “Hello, 2027.” It is a quiet New Year’s Day status, and a good one to send to someone who likes the outdoors."
-    },
-    {
-      "id": "kochi-fireworks",
-      "slug": "new-year-wishes-malayalam-puthuvalsara-ashamsakal-fireworks",
-      "category": "new-year-images",
-      "language": "ml",
-      "status": "live",
-      "art": "kochi-fireworks",
-      "title": "Fireworks over the Kerala backwaters",
-      "text": "പുതുവത്സരാശംസകൾ",
-      "tone": "light",
-      "h1": "Malayalam New Year Wishes: പുതുവത്സരാശംസകൾ",
-      "description": "പുതുവത്സരാശംസകൾ over fireworks on the Kerala backwaters. A free Malayalam New Year wishes picture with correctly formed letters.",
-      "about": "Fireworks bursting over the Kerala backwaters, with coconut palms and a houseboat along the shore and the colours reflected in the water. പുതുവത്സരാശംസകൾ (“New Year greetings”) is typeset as real Malayalam text, so the long joined word stays intact. It suits family groups in Kerala and abroad."
-    },
-    {
-      "id": "kerala-paddy-dawn-2027",
-      "slug": "new-year-malayalam-2027-kerala-sunrise",
-      "category": "new-year-images",
-      "language": "ml",
-      "status": "live",
-      "art": "kerala-paddy-dawn-2027",
-      "title": "Kerala sunrise, New Year 2027",
-      "text": "പുതുവത്സരാശംസകൾ",
-      "subtitle": "2027",
-      "tone": "dark",
-      "h1": "Malayalam New Year 2027 Image: Kerala Sunrise",
-      "description": "പുതുവത്സരാശംസകൾ with 2027 over the sunrise on Kerala paddy fields. A free Malayalam New Year picture for New Year’s Day.",
-      "about": "The sun rising over green paddy fields, with a line of coconut palms on the horizon and mist over the field. The words are പുതുവത്സരാശംസകൾ with 2027 underneath. It is a morning greeting for 1 January, for parents and relatives in Kerala."
-    },
-    {
-      "id": "kerala-home-sparkler",
-      "slug": "new-year-malayalam-wishes-nanma-niranja-varsham",
-      "category": "new-year-images",
-      "language": "ml",
-      "status": "live",
-      "art": "kerala-home-sparkler",
-      "title": "Sparkler at a Kerala home",
-      "text": "പുതുവത്സരാശംസകൾ",
-      "subtitle": "നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു",
-      "tone": "light",
-      "h1": "Malayalam New Year Wishes: നന്മ നിറഞ്ഞ വർഷം",
-      "description": "പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു over a sparkler at a Kerala house. A free Malayalam New Year wish.",
-      "about": "A hand holding a lit sparkler in front of a traditional tiled Kerala house with a lamplit veranda. The words are പുതുവത്സരാശംസകൾ with നന്മ നിറഞ്ഞ ഒരു വർഷം ആശംസിക്കുന്നു (“wishing you a year full of goodness”) underneath. It is a fuller Malayalam wish for elders and family groups."
     },
     {
       "id": "cross-candle-window",

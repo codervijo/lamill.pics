@@ -23,9 +23,9 @@ export type CatalogCategory = {
  // `h1` leads with it, `title`/`description` are written for the SERP, the rest is on-page prose.
  query: string | null; h1: string; title: string; description: string; answer: string;
  sections: CopySection[]; faq: Faq[]; generator: { heading: string; example: string }; related: string[];
+ // Own intro for a /<category>/<language>/ page; without one it shows the category's `answer`.
+ language_answer?: Partial<Record<Language, string>>;
 };
-
-export const catalogCategories = data.categories as CatalogCategory[];
 // Placeholders are data-only until art exists: never rendered, no picture page, not in the sitemap.
 export const catalogPictures = (data.pictures as CatalogPicture[]).filter(p => p.status === 'live');
 
@@ -49,7 +49,29 @@ export const categoryPath = (slug: string) => `/${slug}/`;
 
 // A category also shows its children's pictures (/dp/ hub ⊇ /dp/friends/ …).
 export const inCategory = (p: CatalogPicture, slug: string) => p.category === slug || p.category.startsWith(`${slug}/`) || !!p.also_in?.includes(slug);
-export const categoryPictures = (slug: string) => catalogPictures.filter(p => inCategory(p, slug));
+// Own pictures (and children's) first, then pictures borrowed via `also_in`, so a hub leads
+// with — and takes its og:image from — its own art.
+export const categoryPictures = (slug: string) => {
+ const all = catalogPictures.filter(p => inCategory(p, slug));
+ const borrowed = (p: CatalogPicture) => p.category !== slug && !p.category.startsWith(`${slug}/`);
+ return [...all.filter(p => !borrowed(p)), ...all.filter(borrowed)];
+};
+
+// Picture counts in copy come from the data, never typed: `{count}` is the number of
+// pictures on that page, `{count:ml}` the number in one language. Resolved once, here.
+const fillCounts = (text: string, slug: string, only?: Language) => text.replace(/\{count(?::(\w+))?\}/g, (_, l?: string) => {
+ const lang = l ?? only;
+ return String(categoryPictures(slug).filter(p => !lang || p.language === lang).length);
+});
+const fillDeep = <T,>(v: T, slug: string): T => typeof v === 'string' ? fillCounts(v, slug) as T
+ : Array.isArray(v) ? v.map(x => fillDeep(x, slug)) as T
+ : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'language_answer' ? x : fillDeep(x, slug)])) as T : v;
+export const catalogCategories = (data.categories as CatalogCategory[]).map(c => {
+ const filled = fillDeep(c, c.slug);
+ if (c.language_answer) filled.language_answer = Object.fromEntries(Object.entries(c.language_answer)
+  .map(([l, t]) => [l, fillCounts(t!, c.slug, l as Language)]));
+ return filled;
+});
 // A category with no live art (own or children) is thin: noindex + out of the sitemap until it has some.
 export const emptyCategoryPaths = () => new Set(catalogCategories.filter(c => categoryPictures(c.slug).length === 0).map(c => categoryPath(c.slug)));
 
