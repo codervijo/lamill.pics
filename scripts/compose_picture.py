@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "scripts" / "fonts"
 SIZE = 1080
 MAX_WIDTH = 900
+CIRCLE_WIDTH, CIRCLE_TOP = 640, 240
 
 
 def oklch_to_rgba(l: float, c: float, h: float, alpha: float = 1.0) -> tuple[int, int, int, int]:
@@ -59,11 +60,13 @@ def script_of(text: str) -> str:
         if 0x0D00 <= cp <= 0x0D7F: return "ml"
         if 0x0600 <= cp <= 0x06FF or 0x0750 <= cp <= 0x077F: return "ar"
         if 0x0900 <= cp <= 0x097F: return "hi"
+        if 0x0B80 <= cp <= 0x0BFF: return "ta"
+        if 0x0C00 <= cp <= 0x0C7F: return "te"
     return "latin"
 
 
 def font(text: str, size: int, role: str) -> ImageFont.FreeTypeFont:
-    name = {"ml": "NotoSansMalayalam", "ar": "NotoSansArabic", "hi": "NotoSansDevanagari"}.get(
+    name = {"ml": "NotoSansMalayalam", "ar": "NotoSansArabic", "hi": "NotoSansDevanagari", "ta": "NotoSansTamil", "te": "NotoSansTelugu"}.get(
         script_of(text), "Lora" if role == "title" else "DMSans")
     f = ImageFont.truetype(str(FONTS / f"{name}.ttf"), size, layout_engine=ImageFont.Layout.RAQM)
     weight = 500 if role == "title" else 400
@@ -75,18 +78,31 @@ def direction(text: str) -> str:
     return "rtl" if script_of(text) == "ar" else "ltr"
 
 
-def wrap(text: str, f: ImageFont.FreeTypeFont) -> list[str]:
+def wrap(text: str, f: ImageFont.FreeTypeFont, max_width: int = 900) -> list[str]:
     lines: list[str] = []
     for paragraph in text.split("\n"):
         line = ""
         for word in paragraph.split():
             nxt = f"{line} {word}" if line else word
-            if f.getlength(nxt, direction=direction(nxt)) > MAX_WIDTH and line:
+            if f.getlength(nxt, direction=direction(nxt)) > max_width and line:
                 lines.append(line); line = word
             else:
                 line = nxt
         if line: lines.append(line)
     return lines
+
+
+# IPTC: every gallery picture is AI-generated art (v1.K). Same rights as imagemill's sites.
+XMP = ("<?xpacket begin='\ufeff' id='W5M0MpCehiHzreSzNTczkc9d'?>"
+       "<x:xmpmeta xmlns:x='adobe:ns:meta/'><rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'>"
+       "<rdf:Description rdf:about='' xmlns:Iptc4xmpExt='http://iptc.org/std/Iptc4xmpExt/2008-02-29/'"
+       " xmlns:photoshop='http://ns.adobe.com/photoshop/1.0/' xmlns:xmpRights='http://ns.adobe.com/xap/1.0/rights/'"
+       " xmlns:dc='http://purl.org/dc/elements/1.1/'>"
+       "<Iptc4xmpExt:DigitalSourceType>http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia</Iptc4xmpExt:DigitalSourceType>"
+       "<photoshop:Credit>lamill.io</photoshop:Credit>"
+       "<xmpRights:WebStatement>https://lamill.io/image-license</xmpRights:WebStatement>"
+       "<dc:rights><rdf:Alt><rdf:li xml:lang='x-default'>© 2026 lamill.io</rdf:li></rdf:Alt></dc:rights>"
+       "</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end='w'?>").encode()
 
 
 def compose(entry: dict) -> None:
@@ -95,13 +111,16 @@ def compose(entry: dict) -> None:
     art = art.crop(((art.width - side) // 2, (art.height - side) // 2, (art.width + side) // 2, (art.height + side) // 2)).resize((SIZE, SIZE), Image.LANCZOS)
 
     text, subtitle = entry["text"], entry.get("subtitle")
-    size = 82
+    # "circle" (v1.K DPs): narrower block set lower, so the words stay inside a round profile crop.
+    circle = entry.get("placement") == "circle"
+    max_width = CIRCLE_WIDTH if circle else MAX_WIDTH
+    size = 72 if circle else 82
     while size > 18:
-        f = font(text, size, "title"); lines = wrap(text, f)
-        if len(lines) <= 4 and all(f.getlength(l, direction=direction(l)) <= MAX_WIDTH for l in lines): break
+        f = font(text, size, "title"); lines = wrap(text, f, max_width)
+        if len(lines) <= 4 and all(f.getlength(l, direction=direction(l)) <= max_width for l in lines): break
         size -= 2
     line_height = size * 1.4
-    base = 910 - len(lines) * line_height if entry.get("placement") == "bottom" else 155
+    base = 910 - len(lines) * line_height if entry.get("placement") == "bottom" else CIRCLE_TOP if circle else 155
     light = entry["tone"] == "light"
     fill = PICTURE_LIGHT if light else PICTURE_DARK
 
@@ -126,7 +145,7 @@ def compose(entry: dict) -> None:
     art.save(art_out, "JPEG", quality=86, optimize=True)
     pic_out = ROOT / "public" / "images" / entry["category"] / f"{entry['slug']}.webp"
     pic_out.parent.mkdir(parents=True, exist_ok=True)
-    out.save(pic_out, "WEBP", quality=82, method=6)
+    out.save(pic_out, "WEBP", quality=82, method=6, xmp=XMP)
     print(f"✓ {pic_out.relative_to(ROOT)}  (art → {art_out.relative_to(ROOT)}, title {size}px, {len(lines)} line(s))", flush=True)
 
 

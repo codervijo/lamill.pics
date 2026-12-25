@@ -133,7 +133,7 @@ add(SAD, "sad-dp-rain-on-window", "en", "Mood off.", "", "light",
     "Photograph: raindrops streaming down a window pane at night, blurred city lights behind in blue and grey.",
     "Raindrops on a window pane with blurred lights behind", "Rain on the window", "mood off dp")
 add(SAD, "sad-dp-empty-bench-rain", "en", "Some days are heavy.", "", "light",
-    "Photograph: an empty wooden park bench in the rain under a single street lamp, wet path, grey-blue tones, the bench in the centre.",
+    "Photograph: an empty wooden park bench in the rain on a wet path, a short street lamp to one side whose top stays below the middle of the frame, misty grey-blue tones, the bench in the centre.",
     "Empty park bench in the rain under a street lamp", "An empty bench in the rain", "sad dp")
 add(SAD, "sad-dp-wilted-rose", "en", "Still hurts.", "", "light",
     "Photograph: a single wilted red rose with drooping petals lying on a dark grey table, a few fallen petals beside it, soft side light.",
@@ -344,16 +344,19 @@ def main() -> None:
         assert sum("2027" in r["text"] + r["sub"] for r in R if r["hub"] == hub) <= 3, hub
     OUT.parent.mkdir(parents=True, exist_ok=True)
     cols = ["filename", "page_url", "prompt", "alt_text", "caption", "source_ref", "publish",
-            "overlay_text", "subtitle", "tone", "language", "english_meaning", "primary_keyword"]
+            "overlay_text", "subtitle", "tone", "placement", "language", "english_meaning", "primary_keyword"]
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
-        for r in R:
+        # Test rows first so `imagemill run --limit 3` covers a DP circle, Tamil and Telugu.
+        test = ["sad-dp-empty-bench-rain", "pongal-wishes-in-tamil-pongalo-pongal-kolam",
+                "sankranti-wishes-telugu-muggulu-sankranthi-subhakankshalu"]
+        for r in sorted(R, key=lambda r: test.index(r["slug"]) if r["slug"] in test else len(test)):
             dp = r["hub"].startswith("dp/")
             w.writerow({"filename": f"{r['slug']}.webp", "page_url": f"{SITE}/{r['hub']}/{r['slug']}/",
                         "prompt": r["scene"] + (DP_TAIL if dp else TAIL), "alt_text": r["alt"], "caption": r["caption"],
                         "source_ref": "", "publish": "no", "overlay_text": r["text"].replace("\n", " / "),
-                        "subtitle": r["sub"], "tone": r["tone"], "language": r["lang"],
+                        "subtitle": r["sub"], "tone": r["tone"], "placement": "circle" if dp else "", "language": r["lang"],
                         "english_meaning": r["meaning"], "primary_keyword": r["keyword"]})
     print(f"✓ {len(R)} rows → {OUT}", file=sys.stderr)
 

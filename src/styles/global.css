@@ -222,6 +222,8 @@ textarea::placeholder { color:var(--muted-foreground); }
 .tone-dark { color:var(--picture-dark); }
 .tone-light { color:var(--picture-light); text-shadow:0 2px 8px var(--picture-shadow); }
 .position-bottom .artwork-type { top:auto; bottom:11%; }
+.position-circle .artwork-type { top:19%; left:20%; right:20%; }
+.position-circle .artwork-message { font-size:6.6cqi; }
 .variant-1 .artwork-type { top:17%; }
 .variant-2 .artwork-message { font-style:italic; }
 .variant-3 .artwork-type { top:22%; }

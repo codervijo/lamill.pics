@@ -10,7 +10,7 @@ export type Language = 'en' | 'ml' | 'hi' | 'ar';
 export type Status = 'live' | 'placeholder';
 export type CatalogPicture = {
  id: string; slug: string; category: string; also_in?: string[]; language: Language; status: Status;
- art: string; title: string; text: string; subtitle?: string; tone: 'light' | 'dark'; placement?: 'top' | 'bottom';
+ art: string; title: string; text: string; subtitle?: string; tone: 'light' | 'dark'; placement?: 'top' | 'bottom' | 'circle';
  alt?: string; caption?: string;
  // Picture page copy (v1.G): query-led heading, its own meta description, and a paragraph about this picture.
  h1: string; description: string; about: string;

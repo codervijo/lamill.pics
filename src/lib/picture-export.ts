@@ -12,7 +12,10 @@ export async function exportPicture(picture: Picture): Promise<Blob> {
  ctx.direction = isRTL(picture.text) ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
  const text = picture.text;
  const family = '"Lora", "Noto Sans Malayalam", "Noto Sans Arabic", serif';
- let size = 82;
+ // 'circle' (v1.K DPs): narrower block set lower, inside a round profile crop. Mirrors compose_picture.py.
+ const circle = picture.placement === 'circle';
+ const maxWidth = circle ? 640 : 900;
+ let size = circle ? 72 : 82;
  let lines: string[] = [];
  function wrap(context: CanvasRenderingContext2D, fontSize: number) {
   context.font = `500 ${fontSize}px ${family}`;
@@ -21,15 +24,15 @@ export async function exportPicture(picture: Picture): Promise<Blob> {
    let line = '';
    for(const word of paragraph.split(/\s+/)) {
     const next = line ? `${line} ${word}` : word;
-    if(context.measureText(next).width > 900 && line) {result.push(line); line = word;} else line = next;
+    if(context.measureText(next).width > maxWidth && line) {result.push(line); line = word;} else line = next;
    }
    if(line) result.push(line);
   }
   return result;
  }
- for(;size > 18;size -= 2) { lines = wrap(ctx, size); if(lines.length <= 4 && lines.every(line => ctx.measureText(line).width <= 900)) break; }
+ for(;size > 18;size -= 2) { lines = wrap(ctx, size); if(lines.length <= 4 && lines.every(line => ctx.measureText(line).width <= maxWidth)) break; }
  const lineHeight = size * 1.4;
- const base = picture.placement === 'bottom' ? 910 - lines.length * lineHeight : 155;
+ const base = picture.placement === 'bottom' ? 910 - lines.length * lineHeight : circle ? 240 : 155;
  if(picture.tone === 'light') { ctx.shadowColor = styles.getPropertyValue('--picture-shadow').trim(); ctx.shadowBlur = 18; }
  lines.forEach((line,index) => ctx.fillText(line,540,base + index * lineHeight));
  if(picture.subtitle) {ctx.font = '400 30px "DM Sans", "Noto Sans Malayalam", sans-serif'; ctx.fillText(picture.subtitle,540,base + lines.length * lineHeight + 12,900);}
