@@ -1,7 +1,8 @@
 """v1.K Wave 1 — source rows for the imagemill CSV (projects/lamill.pics/lamill-pics-wave1.csv).
 
-Run: uv run scripts/specs/v1k-wave1.py   (writes the CSV; every row publish=no)
-One row per picture: its own scene AND its own wording. imagemill makes the
+Run: uv run scripts/specs/v1k-wave1.py   (writes the CSV; publish=yes only for approved rows)
+One row per picture: its own scene AND its own wording. Then
+`uv run scripts/specs/v1k-wave1-gallery.py` adds the publish=yes rows to gallery.json. imagemill makes the
 textless background; compose_picture.py typesets `text` / `subtitle` later.
 """
 import csv
@@ -18,6 +19,11 @@ TAIL = (" The sky or background fills the whole upper part of the image right up
         " Absolutely no text, letters, numbers, watermark, signature, brand or logo anywhere.")
 DP_TAIL = (" Profile-picture composition: one clear subject in the centre, readable when cropped to a small circle;"
            " nothing important near the corners or edges. Soft, simple background.") + TAIL
+
+# Publish gate: the operator approved all 85 pictures on 2026-12-26 (13 after one re-roll).
+# A slug in HOLD stays publish=no and off the site.
+APPROVED = "original wording, operator-approved 2026-12-26"
+HOLD: set[str] = set()
 
 # (hub, slug, lang, text, subtitle, tone, scene, alt, caption, meaning, keyword)
 # text: "\n" splits title lines. meaning: English meaning (non-English rows).
@@ -118,8 +124,8 @@ add(GN, "good-night-image-friends-bonfire-stars", "en", "Good night, friends", "
     "Photograph: a small campfire with four empty camping chairs around it under a starry sky, embers glowing, the fire low in the frame.",
     "Campfire with four empty chairs under a starry sky", "Campfire with friends", "good night images")
 add(GN, "good-night-image-parents-porch-swing", "en", "Good night, Appa and Amma", "Sleep well. Love you both.", "light",
-    "Photograph: a wooden porch swing with two cushions on a veranda at night, a hanging lamp glowing softly, plants in pots, the swing low in the frame.",
-    "Porch swing with two cushions under a hanging lamp", "The porch swing", "good night images")
+    "Photograph: a wooden porch swing with two cushions on a veranda at night, a small table lamp glowing on the floor beside it, plants in pots, no hanging lamps, the swing low in the frame, dark plain night sky above.",
+    "Porch swing with two cushions beside a glowing lamp", "The porch swing", "good night images")
 add(GN, "good-night-image-little-one-fairy-lights", "en", "Good night, little one", "Sweet dreams from your big sister.", "light",
     "Photograph: a child's bedroom with fairy lights along the headboard, a plush rabbit on the pillow, dim and cosy, no people.",
     "Child's bed with fairy lights and a plush rabbit", "Fairy lights in a child's room", "good night images")
@@ -138,13 +144,13 @@ add(SAD, "sad-dp-empty-bench-rain", "en", "Some days are heavy.", "", "light",
 add(SAD, "sad-dp-wilted-rose", "en", "Still hurts.", "", "light",
     "Photograph: a single wilted red rose with drooping petals lying on a dark grey table, a few fallen petals beside it, soft side light.",
     "Wilted red rose with fallen petals on a dark table", "A wilted rose", "broken heart dp")
-add(SAD, "sad-dp-cracked-heart-stone", "en", "Broken, not finished.", "", "light",
+add(SAD, "sad-dp-cracked-heart-stone", "en", "Broken, not finished.", "", "dark",
     "Photograph: a heart-shaped grey stone with a crack running through it, resting on wet sand at the shoreline, overcast light.",
     "Cracked heart-shaped stone on wet sand", "A cracked heart stone", "broken heart dp")
 add(SAD, "sad-dp-heart-on-fogged-glass", "en", "Missing you.", "", "light",
     "Photograph: a small heart shape drawn with a finger on a fogged window, rain beyond it, cool blue light, the heart in the centre.",
     "Heart drawn on a fogged rainy window", "A heart on the fogged glass", "broken heart dp")
-add(SAD, "sad-dp-cold-tea-cup", "en", "Tea's gone cold.", "", "light",
+add(SAD, "sad-dp-cold-tea-cup", "en", "Tea's gone cold.", "", "dark",
     "Photograph: a forgotten cup of tea on a windowsill on a grey rainy afternoon, no steam, rain outside, muted colours.",
     "Forgotten cup of tea on a rainy windowsill", "Cold tea by the window", "sad whatsapp dp")
 add(SAD, "sad-dp-umbrella-alone-street", "en", "Walking it off.", "", "light",
@@ -159,7 +165,7 @@ add(SAD, "sad-dp-dim-street-lamp", "en", "Quiet tonight.", "", "light",
 add(SAD, "sad-dp-phone-face-down", "en", "Left on read.", "", "light",
     "Photograph: a smartphone lying face down on a dark wooden bedside table beside an unlit lamp, dim blue night light, no screen visible, no brand.",
     "Phone lying face down on a dark bedside table", "A phone face down", "mood off dp")
-add(SAD, "sad-dp-single-leaf-falling", "en", "Letting go.", "", "light",
+add(SAD, "sad-dp-single-leaf-falling", "en", "Letting go.", "", "dark",
     "Photograph: one orange autumn leaf falling against a soft grey sky, a bare branch low in the frame, shallow depth of field.",
     "Single autumn leaf falling against a grey sky", "A falling leaf", "sad dp")
 add(SAD, "sad-dp-boy-silhouette-window-rain", "en", "Lost in thoughts.", "", "light",
@@ -171,8 +177,8 @@ add(SAD, "sad-dp-girl-silhouette-hoodie-rain", "en", "Not okay today.", "", "lig
 add(SAD, "sad-dp-torn-paper-heart", "en", "Heart on mute.", "", "light",
     "Photograph: a red paper heart torn into two pieces on a plain grey background, the pieces slightly apart, soft shadow.",
     "Red paper heart torn in two on a grey background", "A torn paper heart", "broken heart dp")
-add(SAD, "sad-dp-smiley-balloon-rain", "en", "Smiling outside.", "", "light",
-    "Photograph: a yellow smiley-face balloon tied to a wet railing in the rain, slightly deflated, grey street behind, the balloon in the centre.",
+add(SAD, "sad-dp-smiley-balloon-rain", "en", "Smiling outside.", "", "dark",
+    "Photograph: a small yellow smiley-face balloon tied low to a wet railing in the rain, slightly deflated, its top below the middle of the image, grey street behind, the balloon in the centre.",
     "Half-deflated smiley balloon tied to a wet railing in the rain", "A smiley balloon in the rain", "mood off dp")
 
 ALONE = "dp/alone"
@@ -180,21 +186,21 @@ ALONE = "dp/alone"
 add(ALONE, "alone-dp-lone-tree-field", "en", "Alone, not lonely.", "", "light",
     "Photograph: a single tree standing in the middle of a wide green field under a soft blue sky, the tree small and in the centre-lower part of the frame.",
     "Single tree in the middle of a wide green field", "A lone tree", "alone dp")
-add(ALONE, "alone-dp-boat-on-misty-lake", "en", "My own pace.", "", "light",
+add(ALONE, "alone-dp-boat-on-misty-lake", "en", "My own pace.", "", "dark",
     "Photograph: one small wooden rowing boat on a still misty lake at dawn, soft grey-blue light, the boat in the centre.",
     "Single rowing boat on a misty lake at dawn", "A boat on the misty lake", "alone dp")
-add(ALONE, "alone-dp-chair-by-window", "en", "Just me.", "", "light",
+add(ALONE, "alone-dp-chair-by-window", "en", "Just me.", "", "dark",
     "Photograph: one armchair facing a large window with soft afternoon light and plants, a quiet empty room, the chair in the centre.",
     "Single armchair facing a sunlit window", "A chair by the window", "alone dp")
 add(ALONE, "alone-dp-boy-walking-beach", "en", "Walking my own way.", "", "light",
     "Photograph: a young man seen from far behind walking alone along a flat sandy beach at sunset, footprints behind him, small figure in the centre, face not visible.",
     "Young man walking alone on a beach at sunset, seen from behind", "A walk on the beach", "alone dp")
-add(ALONE, "alone-dp-girl-reading-under-tree", "en", "Quiet is my place.", "", "light",
+add(ALONE, "alone-dp-girl-reading-under-tree", "en", "Quiet is my place.", "", "dark",
     "Photograph: a young woman seen from behind sitting under a big shady tree on grass, reading a book, warm afternoon light, face not visible.",
     "Young woman reading under a tree, seen from behind", "Reading under a tree", "alone dp")
 add(ALONE, "alone-dp-bicycle-street-lamp", "en", "On my own time.", "", "light",
-    "Photograph: an old bicycle leaning against a lamp post on a quiet cobbled lane at blue hour, warm lamp light, the bicycle in the centre.",
-    "Bicycle leaning on a lamp post in a quiet lane at dusk", "A bicycle by the lamp post", "alone dp")
+    "Photograph: an old bicycle leaning against a low stone wall on a quiet cobbled lane at blue hour, warm light from a window, no lamp posts, the bicycle in the centre of the lower half.",
+    "Bicycle leaning on a stone wall in a quiet lane at dusk", "A bicycle on a quiet lane", "alone dp")
 add(ALONE, "alone-dp-deer-in-mist", "en", "Peace in silence.", "", "light",
     "Photograph: a single deer standing in a misty meadow at sunrise, soft golden light, the deer small in the centre.",
     "Single deer standing in a misty meadow at sunrise", "A deer in the mist", "alone dp")
@@ -207,8 +213,8 @@ ATT = "dp/attitude"
 add(ATT, "attitude-dp-chess-king", "en", "Kings move quietly.", "", "light",
     "Photograph: a black chess king piece standing alone on a chessboard with fallen pieces blurred behind it, dramatic side light, dark background.",
     "Black chess king standing on a board with fallen pieces behind", "The chess king", "attitude dp")
-add(ATT, "attitude-dp-wolf-in-snow", "en", "Own lane. Own pace.", "", "light",
-    "Photograph: a grey wolf standing alone in falling snow, looking straight ahead, dark pine forest blurred behind, the wolf in the centre.",
+add(ATT, "attitude-dp-wolf-in-snow", "en", "Own lane. Own pace.", "", "dark",
+    "Photograph: a grey wolf standing alone in falling snow some distance away, looking straight ahead, small in the lower half of the image, soft grey snowy sky above, the wolf in the centre.",
     "Grey wolf standing in falling snow", "A wolf in the snow", "attitude dp")
 add(ATT, "attitude-dp-sunglasses-reflection", "en", "Not for everyone.", "", "light",
     "Photograph: a pair of black sunglasses on a dark marble table reflecting a sunset sky in the lenses, no brand, the sunglasses in the centre.",
@@ -217,8 +223,8 @@ add(ATT, "attitude-dp-motorbike-road", "en", "Proof over promises.", "", "light"
     "Photograph: a black motorcycle with no badges or logos parked on an empty mountain road at golden hour, side view, the bike in the centre.",
     "Unbranded black motorcycle on an empty mountain road", "A motorcycle on the open road", "attitude dp")
 add(ATT, "attitude-dp-tiger-eyes", "en", "Calm. Focused. Ready.", "", "light",
-    "Photograph: a close-up of a tiger's face looking straight ahead in soft jungle light, dark green background, the face in the centre.",
-    "Close-up of a tiger looking straight ahead", "A tiger's stare", "attitude dp")
+    "Photograph: a tiger lying in long grass looking straight ahead in soft jungle light, its head in the lower half of the image, dark green blurred background above it, the tiger in the centre.",
+    "Tiger in long grass looking straight ahead", "A tiger's stare", "attitude dp")
 add(ATT, "attitude-dp-crown-on-books", "en", "Rare, not rude.", "", "light",
     "Photograph: a small golden crown resting on a stack of books on a dark velvet cloth, dramatic warm light, the crown in the centre.",
     "Golden crown on a stack of books with dramatic light", "A crown on the books", "attitude dp")
@@ -234,7 +240,7 @@ add(SK, "makar-sankranti-wishes-marathi-tilgul-ghya-god-god-bola", "mr", "ति
     "Plate of tilgul ladoos with marigolds and a small kite", "Tilgul on a festive plate", "makar sankranti wishes in marathi",
     "Take til-gul, speak sweetly | Heartfelt Makar Sankranti wishes")
 add(SK, "makar-sankranti-wishes-marathi-kites-blue-sky", "mr", "आकाशात पतंग,\nमनात आनंद", "संक्रांतीच्या गोड शुभेच्छा", "dark",
-    "Photograph: many colourful kites flying high in a bright clear blue sky over old rooftops, the rooftops low in the frame." + KITE_RULE,
+    "Photograph: a few colourful kites flying just above old rooftops in a bright clear blue sky; every kite stays in the lower half of the image, the upper half is empty blue sky." + KITE_RULE,
     "Colourful kites flying over rooftops in a blue sky", "Kites over the rooftops", "makar sankranti wishes in marathi",
     "Kites in the sky, joy in the heart | Sweet Sankranti wishes")
 add(SK, "makar-sankranti-wishes-marathi-2027-sugarcane-sunrise", "mr", "मकर संक्रांती 2027", "नव्या वर्षातला पहिला गोड सण", "dark",
@@ -261,12 +267,12 @@ add(SK, "sankranti-wishes-telugu-2027-harvest-paddy", "te", "మకర సంక
     "Photograph: golden paddy sheaves stacked in a harvested field at sunrise in Andhra Pradesh, a bullock cart far away, soft clear sky.",
     "Golden paddy sheaves in a harvested field at sunrise", "The paddy harvest", "sankranti wishes telugu",
     "Makar Sankranti wishes 2027")
-add(SK, "sankranti-wishes-telugu-bhogi-sankranti-kanuma", "te", "భోగి, సంక్రాంతి, కనుమ", "పండుగ శుభాకాంక్షలు", "light",
-    "Photograph: a decorated village house entrance with mango-leaf garlands, a colourful rangoli, sugarcane and a bunch of bananas at the door, morning light. Only geometric and floral patterns.",
+add(SK, "sankranti-wishes-telugu-bhogi-sankranti-kanuma", "te", "భోగి, సంక్రాంతి, కనుమ", "పండుగ శుభాకాంక్షలు", "dark",
+    "Photograph: a colourful rangoli in front of a low village house doorway with mango-leaf garlands, sugarcane and bananas, morning light, the house small and in the lower half with plain clear sky filling the upper half. Only geometric and floral patterns.",
     "Village doorway with mango-leaf garland, rangoli and sugarcane", "A festive doorway", "sankranti wishes telugu",
     "Bhogi, Sankranti, Kanuma | Festival wishes")
 add(SK, "makar-sankranti-wishes-hindi-hardik-shubhkamnaye", "hi", "मकर संक्रांति की\nहार्दिक शुभकामनाएं", "", "dark",
-    "Photograph: bright kites and spools of string on a rooftop against a clear morning sky in Gujarat, the rooftop low in the frame." + KITE_RULE,
+    "Photograph: bright kites and spools of string resting on a rooftop in Gujarat, everything in the lower half of the image; the upper half is plain clear morning sky with no kites in it." + KITE_RULE,
     "Bright kites and spools of string on a rooftop", "Kites on the rooftop", "sankranti wishes in hindi",
     "Heartfelt wishes for Makar Sankranti")
 add(SK, "makar-sankranti-wishes-hindi-khushiyon-ki-patang", "hi", "खुशियों की पतंग\nऊँची उड़े", "मकर संक्रांति मुबारक हो", "dark",
@@ -281,10 +287,10 @@ add(SK, "happy-makar-sankranti-wishes-tilgul-kite-plate", "en", "Happy Makar San
     "Photograph: a wooden tray with sesame ladoos, chikki pieces, a small red kite and sugarcane pieces, top-down, warm light, the tray in the lower half." + KITE_RULE,
     "Tray of sesame ladoos, chikki, sugarcane and a small red kite", "Sankranti treats", "makar sankranti wishes")
 add(SK, "happy-makar-sankranti-images-kite-sunset", "en", "Happy Sankranti", "May your year fly as high as your kite.", "light",
-    "Photograph: silhouettes of several kites against a warm orange sunset sky above a town skyline, the skyline low in the frame." + KITE_RULE,
+    "Photograph: silhouettes of three kites low over a town skyline at sunset, all kites in the lower half of the image; the upper half is plain warm orange sky with nothing in it." + KITE_RULE,
     "Kite silhouettes against an orange sunset sky", "Kites at sunset", "makar sankranti images")
-add(SK, "happy-makar-sankranti-wishes-harvest-sugarcane-bundle", "en", "Happy Makar Sankranti", "Warm wishes to you and your family.", "light",
-    "Photograph: bundles of fresh sugarcane tied with string leaning on a mud wall, marigold garlands, a basket of harvest grain, morning light.",
+add(SK, "happy-makar-sankranti-wishes-harvest-sugarcane-bundle", "en", "Happy Makar Sankranti", "Warm wishes to you and your family.", "dark",
+    "Photograph: short bundles of fresh sugarcane lying on the ground against a low mud wall, marigold garlands, a basket of harvest grain, morning light; the sugarcane and wall stay in the lower half, plain pale sky above.",
     "Sugarcane bundles with marigold garlands against a mud wall", "Sugarcane and marigolds", "happy makar sankranti")
 
 PG = "pongal-images"
@@ -305,12 +311,12 @@ add(PG, "pongal-wishes-in-tamil-uzhavar-thirunal-harvest", "ta", "உழவர�
     "Photograph: freshly harvested paddy sheaves and a sickle resting on a bund in a golden field at sunrise, no people.",
     "Harvested paddy sheaves on a field bund at sunrise", "The harvest", "pongal wishes in tamil",
     "Farmers' festival wishes | Thanks for the hard work")
-add(PG, "pongal-wishes-in-tamil-thai-thirunal-sugarcane", "ta", "இனிய தைத்திருநாள்\nநல்வாழ்த்துக்கள்", "", "light",
-    "Photograph: tall sugarcane stalks crossed over a brass pongal pot, with turmeric plants and bananas, on a banana leaf, warm light, low in the frame.",
-    "Sugarcane crossed over a brass pot with turmeric and bananas", "Sugarcane and the pongal pot", "pongal wishes in tamil",
+add(PG, "pongal-wishes-in-tamil-thai-thirunal-sugarcane", "ta", "இனிய தைத்திருநாள்\nநல்வாழ்த்துக்கள்", "", "dark",
+    "Photograph: a brass pongal pot with short sugarcane pieces, turmeric plants and bananas on a banana leaf, everything low in the lower half of the image and nothing taller than the middle, warm light, plain soft sky above.",
+    "Brass pongal pot with sugarcane, turmeric and bananas", "Sugarcane and the pongal pot", "pongal wishes in tamil",
     "Happy Thai Thirunal wishes")
 add(PG, "pongal-wishes-in-tamil-mattu-pongal-cows", "ta", "மாட்டுப் பொங்கல்\nநல்வாழ்த்துக்கள்", "", "light",
-    "Photograph: two cows with brightly painted horns and flower garlands standing in a village yard at morning, a kolam on the ground. Only geometric and floral patterns.",
+    "Photograph: two cows with brightly painted horns and flower garlands standing a little way off in a village yard at morning, the cows small and entirely in the lower half of the image, a kolam on the ground, plain clear sky above. Only geometric and floral patterns.",
     "Two cows with painted horns and garlands in a village yard", "Cows dressed for Mattu Pongal", "pongal wishes in tamil",
     "Mattu Pongal wishes")
 add(PG, "pongal-wishes-in-tamil-2027-inimai-pongattum", "ta", "இனிய பொங்கல் 2027", "இனிமை பொங்கட்டும்", "light",
@@ -318,7 +324,7 @@ add(PG, "pongal-wishes-in-tamil-2027-inimai-pongattum", "ta", "இனிய ப�
     "Bowl of sweet pongal with cashews on a banana leaf", "Sweet pongal", "pongal wishes in tamil",
     "Happy Pongal 2027 | May sweetness overflow")
 add(PG, "pongal-wishes-in-tamil-family-kudumbathudan", "ta", "குடும்பத்துடன்\nஇனிய பொங்கல்", "அன்பும் மகிழ்ச்சியும் நிறையட்டும்", "light",
-    "Photograph: a village house veranda at morning with mango-leaf thoranam over the door, a kolam, a row of clay pots and sugarcane, no people. Only geometric and floral patterns.",
+    "Photograph: a low village house veranda seen from a distance at morning with mango-leaf thoranam over the door, a kolam, clay pots and sugarcane, the house entirely in the lower half with plain clear sky filling the upper half, no people. Only geometric and floral patterns.",
     "Village veranda with mango-leaf garland, kolam and clay pots", "A festive veranda", "pongal wishes in tamil",
     "A sweet Pongal with family | May love and happiness fill your home")
 add(PG, "happy-pongal-images-pot-sunrise", "en", "Happy Pongal", "May your home overflow with joy.", "light",
@@ -355,7 +361,7 @@ def main() -> None:
             dp = r["hub"].startswith("dp/")
             w.writerow({"filename": f"{r['slug']}.webp", "page_url": f"{SITE}/{r['hub']}/{r['slug']}/",
                         "prompt": r["scene"] + (DP_TAIL if dp else TAIL), "alt_text": r["alt"], "caption": r["caption"],
-                        "source_ref": "", "publish": "no", "overlay_text": r["text"].replace("\n", " / "),
+                        "source_ref": APPROVED if r["slug"] not in HOLD else "", "publish": "no" if r["slug"] in HOLD else "yes", "overlay_text": r["text"].replace("\n", " / "),
                         "subtitle": r["sub"], "tone": r["tone"], "placement": "circle" if dp else "", "language": r["lang"],
                         "english_meaning": r["meaning"], "primary_keyword": r["keyword"]})
     print(f"✓ {len(R)} rows → {OUT}", file=sys.stderr)
