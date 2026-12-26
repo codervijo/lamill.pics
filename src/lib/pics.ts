@@ -111,9 +111,6 @@ export const art: Record<string, string> = { flowers: flowersImage.src, friends:
 // v1.K: newer art (wave_compose.py) is keyed by its file name in src/assets/, with no hand import.
 const assets = import.meta.glob<{ default: { src: string } }>('../assets/*.jpg', { eager: true });
 for (const [path, mod] of Object.entries(assets)) art[path.slice(path.lastIndexOf('/') + 1, -'.jpg'.length)] ??= mod.default.src;
-// v1.K: newer art (wave_compose.py) is keyed by its file name in src/assets/, with no hand import.
-const assets = import.meta.glob<{ default: { src: string } }>('../assets/*.jpg', { eager: true });
-for (const [path, mod] of Object.entries(assets)) art[path.slice(path.lastIndexOf('/') + 1, -'.jpg'.length)] ??= mod.default.src;
 
 export type Picture = { id: string; src: string; title: string; text: string; subtitle?: string | undefined; category: string; tone: 'light' | 'dark'; placement?: 'top' | 'bottom' | 'circle'; variant?: number; file?: string; thumb?: string; slug?: string; language?: Language; alt?: string; caption?: string; h1?: string; description?: string; about?: string };
 export type Category = Omit<CatalogCategory, 'art' | 'target'> & { image: string };
