@@ -11,7 +11,7 @@ export async function exportPicture(picture: Picture): Promise<Blob> {
  ctx.fillStyle = styles.getPropertyValue(picture.tone === 'light' ? '--picture-light' : '--picture-dark').trim();
  ctx.direction = isRTL(picture.text) ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
  const text = picture.text;
- const family = '"Lora", "Noto Sans Malayalam", "Noto Sans Arabic", serif';
+ const family = '"Lora", "Noto Sans Malayalam", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", serif';
  // 'circle' (v1.K DPs): narrower block set lower, inside a round profile crop. Mirrors compose_picture.py.
  const circle = picture.placement === 'circle';
  const maxWidth = circle ? 640 : 900;

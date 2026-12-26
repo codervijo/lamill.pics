@@ -6,7 +6,7 @@ import data from '../data/gallery.json';
 
 export const SITE = 'https://lamill.pics';
 
-export type Language = 'en' | 'ml' | 'hi' | 'ar';
+export type Language = 'en' | 'ml' | 'hi' | 'ar' | 'mr' | 'ta' | 'te';
 export type Status = 'live' | 'placeholder';
 export type CatalogPicture = {
  id: string; slug: string; category: string; also_in?: string[]; language: Language; status: Status;
@@ -25,6 +25,9 @@ export type CatalogCategory = {
  sections: CopySection[]; faq: Faq[]; generator: { heading: string; example: string }; related: string[];
  // Own intro for a /<category>/<language>/ page; without one it shows the category's `answer`.
  language_answer?: Partial<Record<Language, string>>;
+ // v1.K: when set, only these languages get a /<category>/<language>/ page, and the
+ // other language filters are in-page buttons, not ?lang= links.
+ language_pages?: Language[];
 };
 // Placeholders are data-only until art exists: never rendered, no picture page, not in the sitemap.
 export const catalogPictures = (data.pictures as CatalogPicture[]).filter(p => p.status === 'live');
@@ -83,6 +86,7 @@ export const captionText = (p: CatalogPicture) => p.caption ?? p.title;
 
 export const LANGUAGES: Record<Language, { name: string; slug: string }> = {
  en: { name: 'English', slug: 'english' }, ml: { name: 'Malayalam', slug: 'malayalam' }, hi: { name: 'Hindi', slug: 'hindi' }, ar: { name: 'Arabic', slug: 'arabic' },
+ mr: { name: 'Marathi', slug: 'marathi' }, ta: { name: 'Tamil', slug: 'tamil' }, te: { name: 'Telugu', slug: 'telugu' },
 };
 
 // A language gets its own static page (/<category>/<language>/) only once it has
@@ -91,7 +95,8 @@ export const MIN_LANGUAGE_PAGE = 6;
 export const categoryLanguages = (slug: string): Language[] =>
  (Object.keys(LANGUAGES) as Language[]).filter(l => categoryPictures(slug).some(p => p.language === l));
 export const languagePages = (slug: string): Language[] =>
- categoryLanguages(slug).filter(l => categoryPictures(slug).filter(p => p.language === l).length >= MIN_LANGUAGE_PAGE);
+ categoryLanguages(slug).filter(l => categoryPictures(slug).filter(p => p.language === l).length >= MIN_LANGUAGE_PAGE)
+  .filter(l => categoryBySlug(slug)?.language_pages?.includes(l) ?? true);
 export const languagePath = (slug: string, l: Language) => `/${slug}/${LANGUAGES[l].slug}/`;
 // English is the default, not a search modifier: an English language page
 // repeats its category's copy, so it canonicalises to the category and stays

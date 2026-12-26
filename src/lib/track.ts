@@ -6,10 +6,13 @@ export type TrackProps = { category: string; language: string } & Record<string,
 
 declare global { interface Window { gtag?: (...args: unknown[]) => void } }
 
-/** Script of free text → language code ('en' when no Indic/Arabic script is present). */
+/** Script of free text → language code ('en' when no Indic/Arabic script is present).
+ * Devanagari reads as 'hi': Marathi and Hindi share the script. */
 export function detectLanguage(text: string): string {
  if (/[ഀ-ൿ]/.test(text)) return 'ml';
  if (/[ऀ-ॿ]/.test(text)) return 'hi';
+ if (/[஀-௿]/.test(text)) return 'ta';
+ if (/[ఀ-౿]/.test(text)) return 'te';
  if (/[؀-ۿ]/.test(text)) return 'ar';
  return 'en';
 }
