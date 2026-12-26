@@ -57,6 +57,16 @@ Key mechanics (non-obvious from a skim):
   picture page (`landsOn`); `Artwork`/`Gallery` take a `landing` category for this.
   Schema and the image sitemap list full-size URLs only on landing pages. A test
   enforces it. Ends at the growth review (2027-01-08): keep, extend or remove.
+- Waves (v1.K+): imagemill makes textless backgrounds from a CSV written by
+  `scripts/specs/v1k-wave1.py` (`HOLD` keeps a row at publish=no); `uv run
+  scripts/wave_compose.py <csv>` typesets + art-checks them; `uv run
+  scripts/specs/v1k-wave1-gallery.py` adds only publish=yes rows to `gallery.json`
+  (picture copy derived from the row, hub copy in the script). Art in `src/assets/`
+  is registered by file name (glob in `pics.ts`), so new art needs no import.
+  Pale sky behind white text → set `tone: dark` and recompose ($0) before re-rolling.
+- `language_pages` on a category limits which languages get their own page; the
+  others become in-page filter buttons (no `?lang=` links). `/pongal-images/` has
+  none on purpose: the hub itself targets the Tamil query.
 - The `sites1` container runs as root: `pnpm add`/install can make
   `pnpm-lock.yaml` root-owned — `chown 1000:1000` it after.
 
