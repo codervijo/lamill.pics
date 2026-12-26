@@ -1,8 +1,8 @@
-"""v1.K Wave 1 — source rows for the imagemill CSV (projects/lamill.pics/lamill-pics-wave1.csv).
+"""v1.K — source rows for the imagemill CSV (projects/lamill.pics/lamill-pics-v1k.csv).
 
-Run: uv run scripts/specs/v1k-wave1.py   (writes the CSV; publish=yes only for approved rows)
+Run: uv run scripts/specs/v1k.py   (writes the CSV; publish=yes only for approved rows)
 One row per picture: its own scene AND its own wording. Then
-`uv run scripts/specs/v1k-wave1-gallery.py` adds the publish=yes rows to gallery.json. imagemill makes the
+`uv run scripts/specs/v1k-gallery.py` adds the publish=yes rows to gallery.json. imagemill makes the
 textless background; compose_picture.py typesets `text` / `subtitle` later.
 """
 import csv
@@ -10,7 +10,7 @@ import pathlib
 import sys
 
 SITE = "https://lamill.pics"
-OUT = pathlib.Path.home() / "work/projects/droyfun/imagemill/projects/lamill.pics/lamill-pics-wave1.csv"
+OUT = pathlib.Path.home() / "work/projects/droyfun/imagemill/projects/lamill.pics/lamill-pics-v1k.csv"
 
 TAIL = (" The sky or background fills the whole upper part of the image right up to the top edge;"
         " keep the top third calm and plain, with no moon, lamps, window bars, branches or other detail in it."

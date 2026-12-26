@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# v1.K Wave 1 — IndexNow ping for the 90 new URLs. Run ONLY after the operator
+# v1.K — IndexNow ping for the 92 new and updated URLs. Run ONLY after the operator
 # confirms the push is live (every URL returns 200 on https://lamill.pics).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -8,9 +8,9 @@ URLS=$(uv run --no-project python -I - <<'PY'
 import json
 g = json.load(open("src/data/gallery.json"))
 new = {"dp/sad", "dp/alone", "sankranti-images", "pongal-images"}
-wave = [p for p in g["pictures"] if p["id"] == p["slug"] and p.get("caption")]
+batch = [p for p in g["pictures"] if p["id"] == p["slug"] and p.get("caption")]
 urls = [f"https://lamill.pics/{c}/" for c in sorted(new)] + ["https://lamill.pics/sankranti-images/marathi/", "https://lamill.pics/good-night-images/", "https://lamill.pics/dp/attitude/"]
-urls += [f"https://lamill.pics/{p['category']}/{p['slug']}/" for p in wave]
+urls += [f"https://lamill.pics/{p['category']}/{p['slug']}/" for p in batch]
 print(json.dumps(urls))
 PY
 )

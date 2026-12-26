@@ -4,12 +4,12 @@
 # ///
 """v1.K — compose imagemill backgrounds into gallery pictures, then a contact sheet.
 
-Reads a wave CSV in imagemill's lamill.pics project, takes each row's textless
+Reads a phase CSV (one per vN.X) in imagemill's lamill.pics project, takes each row's textless
 print PNG from imagemill's out/, typesets the words with compose_picture.py, and
 runs check_art.py on the background. Writes a contact sheet (JPEG) of the
 composed pictures, each also shown as a small circle (how a DP is seen).
 
-  uv run scripts/wave_compose.py <csv> [--only slug,slug] [--sheet out.jpg]
+  uv run scripts/compose_phase.py <csv> [--only slug,slug] [--sheet out.jpg]
 """
 import argparse
 import csv

@@ -1,6 +1,6 @@
-"""v1.K Wave 1 — write approved pictures + hub copy into src/data/gallery.json.
+"""v1.K — write approved pictures + hub copy into src/data/gallery.json.
 
-Run: uv run scripts/specs/v1k-wave1-gallery.py
+Run: uv run scripts/specs/v1k-gallery.py
 Publish gate: only CSV rows with publish=yes (and a source_ref) are added. Rows
 still at publish=no are removed if present. Re-runnable: pictures are keyed by slug.
 Hub copy for the new categories lives here; counts come from {count} tokens.
@@ -14,7 +14,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GALLERY = ROOT / "src/data/gallery.json"
 PLACEHOLDERS = ROOT / "src/data/gallery-placeholders.json"
-CSV = pathlib.Path.home() / "work/projects/droyfun/imagemill/projects/lamill.pics/lamill-pics-wave1.csv"
+CSV = pathlib.Path.home() / "work/projects/droyfun/imagemill/projects/lamill.pics/lamill-pics-v1k.csv"
 
 LANG_NAME = {"ml": "Malayalam", "hi": "Hindi", "mr": "Marathi", "ta": "Tamil", "te": "Telugu"}
 
@@ -223,8 +223,8 @@ def main() -> None:
         assert r["source_ref"], f"publish=yes without source_ref: {r['filename']}"
         stem = r["filename"].removesuffix(".webp")
         assert (ROOT / "src/assets" / f"{stem}.jpg").exists(), f"not composed: {stem}"
-    wave = {r["filename"].removesuffix(".webp") for r in rows}
-    g["pictures"] = [p for p in g["pictures"] if p["slug"] not in wave]
+    batch = {r["filename"].removesuffix(".webp") for r in rows}
+    g["pictures"] = [p for p in g["pictures"] if p["slug"] not in batch]
 
     cats = {c["slug"]: c for c in g["categories"]}
     for c in NEW_CATEGORIES:
