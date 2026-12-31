@@ -81,6 +81,11 @@ const graph = props.kind === 'picture' ? [
     inLanguage: props.picture.language,
     representativeOfPage: true,
     creditText: 'LaMill Pics',
+    // v1.L: rights fields Google Images shows as "Licensable" (same lamill.io terms as imagemill's [rights]).
+    license: 'https://lamill.io/image-license',
+    acquireLicensePage: 'https://lamill.io/contact',
+    copyrightNotice: '© 2026 lamill.io',
+    creator: { '@type': 'Organization', name: 'lamill.io' },
   },
   breadcrumb,
 ] : [
