@@ -57,6 +57,7 @@ Key mechanics (non-obvious from a skim):
   picture page (`landsOn`); `Artwork`/`Gallery` take a `landing` category for this.
   Schema and the image sitemap list full-size URLs only on landing pages. A test
   enforces it. Ends at the growth review (2027-01-08): keep, extend or remove.
+- Image audit (v1.L): `uv run scripts/audit_images.py` after a build checks every gallery + picture page in `dist/` (img/alt/size, canonical, ImageObject rights, image sitemap, `?lang=` links, robots/headers); exit 1 on any failure.
 - Picture phases (v1.K+): imagemill makes textless backgrounds from a CSV written by
   `scripts/specs/v1k.py` (`HOLD` keeps a row at publish=no); `uv run
   scripts/compose_phase.py <csv>` typesets + art-checks them; `uv run
